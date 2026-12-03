@@ -21,3 +21,10 @@ Also worth stating: 2025 is a partial year in the FBI series and is included in 
 
 ## Verdict
 Over 1990–2025, DFW unemployment is not detectably associated with Dallas homicide clearance in the negative direction we hypothesized. The point estimate is positive and not significant (p = 0.100). We do not claim causation because the model has one variable, 36 yearly observations, and at least two named confounders (the long-run decline and homicide caseload) that move with both series.
+
+## Cross-examination (week 13)
+The two strongest attacks received were:
+1. **[TO FILL IN after class: attack 1]**
+   Our response: **[TO FILL IN after class]**
+2. **[TO FILL IN after class: attack 2]**
+   Our response: **[TO FILL IN after class]**
