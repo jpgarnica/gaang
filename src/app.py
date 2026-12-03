@@ -34,12 +34,17 @@ def load_importances() -> pd.Series:
     return imp.squeeze("columns")                         # one-column table -> a Series, for the bar chart
 
 
+@st.cache_data                                            # same caching for the highlights files
+def load_report(name: str) -> pd.DataFrame:
+    return pd.read_csv(REPORTS / name)                    # highlights.py: murders_by_year, clearance_extremes
+
+
 s = load_series()                                         # the FBI series, shared by the Series and What-If tabs
 lo, hi = int(s.year.min()), int(s.year.max())             # first and last year in the file: 1965, 2025
 
 # Streamlit reruns this whole script top to bottom every time a widget changes.
-tab_series, tab_map, tab_whatif, tab_model = st.tabs(     # four tabs across the top of the page
-    ["Series", "Map", "What-If", "Model"])
+tab_series, tab_murders, tab_map, tab_whatif, tab_model, tab_sources = st.tabs(   # six tabs across the top
+    ["Series", "Murders", "Map", "What-If", "Model", "Data Sources"])
 
 # --- Tab 1: Series (week 9) -- year slider + line chart + the suspicious-year annotation ---
 with tab_series:                                          # everything indented here draws inside the Series tab
@@ -53,6 +58,45 @@ with tab_series:                                          # everything indented 
     st.markdown("**Suspicious year:** 2017. Clearance jumps from 50% to 80% in one year, then falls "
                 "to 40% in 2018. That looks like a reporting change, not a policing change.")   # our week 9 flag
     st.markdown("**2025 is a partial year.** Its numbers are still being reported and will change.")   # charts.py's note
+
+    # highest and lowest clearance years, ranked by highlights.py (2025 left out as a partial year)
+    extremes = load_report("clearance_extremes.csv")      # rank_type, year, reported, cleared, clearance_pct
+    highest = extremes[extremes.rank_type == "highest"].drop(columns="rank_type")   # the 5 best years
+    lowest = extremes[extremes.rank_type == "lowest"].drop(columns="rank_type")     # the 5 worst years
+    st.subheader("Highest and lowest clearance years")
+    col_high, col_low = st.columns(2)                     # two side-by-side columns
+    table_labels = {                                      # display names for the table headers
+        "year": st.column_config.NumberColumn("Year", format="%d"),   # %d: 1971, not 1,971
+        "reported": "Reported",
+        "cleared": "Cleared",
+        "clearance_pct": st.column_config.NumberColumn("Clearance (%)", format="%.1f"),   # 94 -> 94.0
+    }
+    with col_high:
+        top = highest.iloc[0]                             # row 1 = the single highest year
+        st.metric(f"Highest clearance ({int(top.year)})", f"{top.clearance_pct}%")   # year in the label
+        st.dataframe(highest, hide_index=True, column_config=table_labels)
+    with col_low:
+        bottom = lowest.iloc[0]                           # row 1 = the single lowest year
+        st.metric(f"Lowest clearance ({int(bottom.year)})", f"{bottom.clearance_pct}%")
+        st.dataframe(lowest, hide_index=True, column_config=table_labels)
+    st.caption("Ranked over 1965–2024. 2025 is left out because it is a partial year. "
+               "FBI definition of cleared: arrest or exceptional means.")
+
+# --- Tab 2: Murders -- reported murders each year, split into cleared and not cleared ---
+with tab_murders:                                         # everything indented here draws inside the Murders tab
+    st.header("Murders reported each year, cleared and not cleared")
+    counts = load_report("murders_by_year.csv")           # year, reported, cleared, not_cleared
+    span = st.slider("Years", lo, hi, (lo, hi), key="murder_years")   # key: a second "Years" slider needs its own name
+    shown = counts[counts.year.between(*span)].copy()     # keep only the years between the two handles
+    shown["year"] = shown.year.astype(str)                # text years, so the axis says 1990, not 1,990
+    shown = shown.rename(columns={"cleared": "Cleared", "not_cleared": "Not cleared"})   # legend labels
+    st.bar_chart(shown, x="year", y=["Cleared", "Not cleared"],   # one bar per year, two stacked pieces
+                 stack=True,                              # stacked: the full bar height = murders reported
+                 color=["#2e7d32", "#ef6c00"],            # green = cleared, orange = not cleared, like the map
+                 x_label="Year", y_label="Murders reported")
+    st.caption("Each bar's full height is the murders Dallas PD reported that year. "
+               "Source: FBI UCR via Murder Accountability Project. FBI definition of cleared: "
+               "arrest or exceptional means. 2025 is a partial year.")
 
 # --- Tab 2: Map (week 10) -- the folium map, embedded as-is ---
 with tab_map:                                             # everything indented here draws inside the Map tab
@@ -83,3 +127,7 @@ with tab_model:                                           # everything indented 
                  x_label="Feature",                       # x-axis label
                  y_label="Importance (all bars sum to 1)")   # y-axis label
     st.markdown(load_text("model_notes.md"))              # the test scores, three sentences, and cross-exam notes
+
+# --- Tab 6: Data Sources -- where every number came from ---
+with tab_sources:                                         # everything indented here draws inside the Data Sources tab
+    st.markdown(load_text("data_sources.md"))             # publishers, citations, definitions, limits
