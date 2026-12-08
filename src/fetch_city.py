@@ -45,8 +45,9 @@ def fetch_all() -> list[dict]:
 def flatten(rows: list[dict]) -> pd.DataFrame:
     df = pd.DataFrame(rows)                    # list of dicts -> table, one column per field
     geo = df.pop("geocoded_column")            # nested dict column; SQLite can't store dicts
-    df["lat"] = geo.apply(lambda g: float(g["latitude"]) if isinstance(g, dict) else None)
-    df["lon"] = geo.apply(lambda g: float(g["longitude"]) if isinstance(g, dict) else None)
+    # some rows have no location, or a location dict with only an address and no coordinates
+    df["lat"] = geo.apply(lambda g: float(g["latitude"]) if isinstance(g, dict) and "latitude" in g else None)
+    df["lon"] = geo.apply(lambda g: float(g["longitude"]) if isinstance(g, dict) and "longitude" in g else None)
     df = df[[c for c in df.columns if not c.startswith(":@")]]   # drop computed-region columns
     df["servyr"] = pd.to_numeric(df["servyr"], errors="coerce")  # "2022" (string) -> 2022
     return df
