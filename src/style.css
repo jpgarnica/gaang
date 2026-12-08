@@ -1,0 +1,60 @@
+/* src/style.css: the dashboard's look. app.py reads this file and injects it into the page. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --navy: #0E1726;
+  --panel: #16243A;
+  --panel-2: #1C2E48;
+  --line: #24364F;
+  --text: #E6EDF5;
+  --muted: #8FA3BF;
+  --teal: #2EC4B6;
+  --amber: #F6AE2D;
+}
+
+/* text only: icons use their own font, so they are not listed here */
+html, body, .stMarkdown, p, li, td, th, label, input { font-family: 'Inter', sans-serif; }
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -0.01em; }
+.block-container { padding-top: 3.6rem; max-width: 1200px; }
+
+/* sidebar */
+section[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
+.brand { padding: 0.2rem 0 1rem 0; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.brand .mark { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+.brand .mark span { color: var(--teal); }
+.brand .sub { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+.side-note { color: var(--muted); font-size: 0.75rem; border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 1.2rem; line-height: 1.5; }
+
+/* page header */
+.eyebrow { color: var(--teal); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.2rem; }
+.page-title { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--text); line-height: 1.15; margin: 0 0 0.4rem 0; }
+.lede { color: var(--muted); font-size: 1.02rem; max-width: 62rem; line-height: 1.6; margin-bottom: 1.4rem; }
+
+/* KPI cards */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; margin: 0.4rem 0 1.4rem 0; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; border-top: 3px solid var(--teal); }
+.kpi.amber { border-top-color: var(--amber); }
+.kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.kpi .value { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--text); margin: 0.25rem 0 0.15rem 0; }
+.kpi .note { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+
+/* content cards */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 0.9rem; }
+.card h4 { margin: 0 0 0.4rem 0; color: var(--text); font-size: 1.05rem; }
+.card p { color: var(--muted); margin: 0; line-height: 1.55; font-size: 0.93rem; }
+.card .tag { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--navy); background: var(--teal); border-radius: 4px; padding: 0.1rem 0.45rem; margin-bottom: 0.5rem; font-weight: 600; }
+.card .tag.amber { background: var(--amber); }
+.callout { border-left: 3px solid var(--amber); background: rgba(246, 174, 45, 0.07); padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; color: var(--text); margin: 0.6rem 0 1.2rem 0; line-height: 1.55; }
+
+/* recommendation cards: app.py gives each container a key "rec_N", which becomes the class st-key-rec_N */
+[class*="st-key-rec_"] { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 1.1rem 1.3rem; }
+[class*="st-key-rec_"] h4 { color: var(--text); }
+[class*="st-key-rec_"] p { color: #C9D5E3; }
+[class*="st-key-rec_"] strong { color: var(--amber); }
+
+/* markdown tables */
+.stMarkdown table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.stMarkdown th { background: var(--panel-2); color: var(--text); text-align: left; }
+.stMarkdown th, .stMarkdown td { border: 1px solid var(--line) !important; padding: 0.5rem 0.7rem; }
+.stMarkdown td { color: #C9D5E3; }
+.stMarkdown code { color: var(--amber); background: rgba(246, 174, 45, 0.08); }

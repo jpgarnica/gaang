@@ -1,0 +1,15 @@
+# Streamlit theme for the dashboard ("civic dark").
+# Streamlit reads this file automatically when it is started from the repo root.
+[theme]
+base = "dark"
+primaryColor = "#2EC4B6"              # teal: sliders, selected menu item, links
+backgroundColor = "#0E1726"           # deep navy page
+secondaryBackgroundColor = "#16243A"  # sidebar, inputs, table headers
+textColor = "#E6EDF5"
+font = "sans-serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"                # hide the developer "Deploy" button from visitors

@@ -1,0 +1,10 @@
+key,value
+latest_year,2024.0
+latest_clearance_pct,46.1
+latest_reported,180.0
+not_cleared_total,4060.0
+first_year,1965.0
+peak_year,1991.0
+peak_reported,500.0
+r_reported_vs_clearance,0.069
+r_clearance_vs_next_reported,0.115

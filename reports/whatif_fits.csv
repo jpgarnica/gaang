@@ -1,0 +1,7 @@
+factor,factor_label,outcome,outcome_label,intercept,slope,r,p,r2,r_without_2020_2021,n,first_year,last_year,factor_min,factor_max
+dart_riders_m,DART riders (millions),reported,Murders reported,308.490411758222,-2.011943744923132,-0.565,0.005,0.319,-0.481,23,2002,2024,37.2,74.71
+dart_riders_m,DART riders (millions),clearance_pct,Clearance (%),39.58467895084384,0.32433292417612825,0.335,0.1181,0.112,0.391,23,2002,2024,37.2,74.71
+home_price_index,Home price index,reported,Murders reported,305.77948560542166,-0.403401436627634,-0.44,0.0016,0.193,-0.452,49,1976,2024,42.5,421.2
+home_price_index,Home price index,clearance_pct,Clearance (%),80.45726860930873,-0.09044717635077835,-0.726,0.0,0.527,-0.725,49,1976,2024,42.5,421.2
+poverty_pct,Poverty rate (%),reported,Murders reported,362.6233823761496,-10.199477051979168,-0.469,0.0078,0.22,-0.457,31,1989,2024,12.0,20.0
+poverty_pct,Poverty rate (%),clearance_pct,Clearance (%),46.64635747693723,0.9581121504712978,0.224,0.2248,0.05,0.203,31,1989,2024,12.0,20.0

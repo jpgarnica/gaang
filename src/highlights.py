@@ -25,3 +25,24 @@ extremes = pd.concat([highest, lowest])                       # stack the two li
 extremes = extremes[["rank_type", "year", "reported", "cleared", "clearance_pct"]]   # columns to keep
 extremes.to_csv("reports/clearance_extremes.csv", index=False)   # the Series tab reads this
 print(extremes.to_string(index=False))                        # show both lists
+
+# --- File 3: headline numbers for the Overview page, plus two checks the Recommendations cite ---
+latest = full_years[full_years.year == full_years.year.max()].iloc[0]   # 2024, the last complete year
+peak = full_years.loc[full_years.reported.idxmax()]           # the year with the most murders
+full_years["next_reported"] = full_years.reported.shift(-1)   # next year's murders, on this year's row
+headline = pd.DataFrame([                                     # one row per number: key, value
+    {"key": "latest_year", "value": int(latest.year)},
+    {"key": "latest_clearance_pct", "value": latest.clearance_pct},
+    {"key": "latest_reported", "value": int(latest.reported)},
+    {"key": "not_cleared_total", "value": int((full_years.reported - full_years.cleared).sum())},
+    {"key": "first_year", "value": int(full_years.year.min())},
+    {"key": "peak_year", "value": int(peak.year)},
+    {"key": "peak_reported", "value": int(peak.reported)},
+    # do busy years clear fewer cases? correlation of murders with same-year clearance
+    {"key": "r_reported_vs_clearance", "value": round(full_years.reported.corr(full_years.clearance), 3)},
+    # does higher clearance go with fewer murders the next year? (a deterrence check)
+    {"key": "r_clearance_vs_next_reported",
+     "value": round(full_years.clearance.corr(full_years.next_reported), 3)},
+])
+headline.to_csv("reports/headline_numbers.csv", index=False)  # the Overview page reads this
+print(headline.to_string(index=False))
