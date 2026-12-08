@@ -65,10 +65,16 @@ def styled(chart: alt.Chart, height: int = 380) -> alt.Chart:
 
 series = load_csv("dallas_series.csv")                     # year, reported, cleared, clearance
 headline = load_csv("headline_numbers.csv").set_index("key").value   # key -> number
+gap_summary = load_csv("reporting_gap_summary.csv").set_index("key").value   # from reporting_gap.py
 lo, hi = int(series.year.min()), int(series.year.max())    # 1965, 2025
 
+
+def without_title(text: str) -> str:
+    return text.split("\n", 1)[1]                          # drop a file's "# Title" line; the page has its own
+
 # --- Sidebar: brand block + page menu ---
-pages = ["Overview", "Clearance", "Murders", "Map", "What-If", "Model",
+# the finals demo order: Series, Map, What-If, Model (wk16 supplement, section 2)
+pages = ["Overview", "Series", "Murders", "Map", "What-If", "Model", "Factor Analysis",
          "Data Gaps & Cleaning", "Recommendations", "Sources & Research"]
 with st.sidebar:
     st.markdown('<div class="brand"><div class="mark">Dallas <span>Clearance</span><br>Project</div>'
@@ -82,11 +88,19 @@ with st.sidebar:
 
 # --- Overview: what this is, the headline numbers, how to use it ---
 if page == "Overview":
+    year = int(headline["latest_year"])
     header("Dallas homicide clearance, 1965–2025", app_name,
            "How often does a killing in Dallas end with the case cleared? This dashboard follows 60 years "
            "of FBI data, maps a decade of cases, tests outside factors, and ends with what we think the "
            "city could track or do differently to lower the homicide rate.")
-    year = int(headline["latest_year"])
+    # the hook: our single strongest finding, stated first (wk16 briefing format, minute 0-1)
+    best = load_csv("clearance_extremes.csv").iloc[0]      # row 1 = the highest clearance year
+    st.markdown(f'<div class="callout"><b>Our strongest finding:</b> Dallas cleared '
+                f'{headline["latest_clearance_pct"]:.1f}% of its murders in {year}, down from '
+                f'{best.clearance_pct}% in {int(best.year)}, '
+                f'and the city\'s own public data shows only {gap_summary["full_years_pct"]:.1f}% of the '
+                f'murders it reported to the FBI (2015–2024). Half the record the public would need to ask '
+                f'why is missing.</div>', unsafe_allow_html=True)
     kpis([
         (f"Clearance, {year}", f"{headline['latest_clearance_pct']:.1f}%",
          "Share of murders cleared (FBI definition)", ""),
@@ -94,12 +108,11 @@ if page == "Overview":
         (f"Not cleared, {int(headline['first_year'])}–{year}", f"{int(headline['not_cleared_total']):,}",
          "Murders with no clearance on record", "amber"),
         ("Peak year", f"{int(headline['peak_year'])}", f"{int(headline['peak_reported'])} murders reported", ""),
-        ("Missing from the city feed", "~half", "City data vs the FBI count, 2014–2025", "amber"),
+        ("In the city's public feed", f"{gap_summary['full_years_pct']:.1f}%",
+         "of the murders reported to the FBI, 2015–2024", "amber"),
     ])
-    st.markdown('<div class="callout"><b>The short version:</b> Dallas clears far fewer homicides than it '
-                'did in the 1960s and 70s, and the public data has gaps big enough to hide why. Our '
-                'recommendations start with fixing what the city tracks. See <b>Recommendations</b> in '
-                'the menu.</div>', unsafe_allow_html=True)
+    st.markdown("Our recommendations start with fixing what the city tracks. See **Recommendations** in "
+                "the menu, and **Data Gaps & Cleaning** for the year-by-year audit.")
     st.markdown("### How this dashboard can be used")
     c1, c2, c3 = st.columns(3)
     with c1:
@@ -113,7 +126,7 @@ if page == "Overview":
              "check our cleaning choices, and pick up a question from Sources & Research.", "Extend", "")
 
 # --- Clearance: the FBI series, with the suspicious years marked ---
-if page == "Clearance":
+if page == "Series":
     header("FBI series · 1965–2025", "Homicide clearance rate",
            "The share of murders Dallas police reported as cleared each year, by arrest or by exceptional "
            "means. The axis runs the full 0–100% so dips are not exaggerated.")
@@ -153,6 +166,8 @@ if page == "Clearance":
         st.dataframe(lowest, hide_index=True, column_config=table_labels, width="stretch")
     st.caption("Ranked over 1965–2024; 2025 is left out as a partial year. Source: FBI UCR via "
                "Murder Accountability Project.")
+    st.download_button("Download the series (CSV)", load_text("dallas_series.csv"),   # open data, literally
+                       "dallas_series.csv", "text/csv")
 
 # --- Murders: reported murders each year, split into cleared and not cleared ---
 if page == "Murders":
@@ -181,15 +196,25 @@ if page == "Map":
     header("Washington Post · 2007–2017", "Where Dallas homicides went unsolved",
            "1,567 cases. Orange: open, no arrest. Green: closed, with or without an arrest.")
     st.iframe(load_text("dallas_map.html"), height=620)    # the week 10 map page, shown as-is
+    areas = load_csv("map_areas.csv").set_index("area")   # from geography.py
+    se, city = areas.loc["Southeast and south Dallas"], areas.loc["Citywide"]
+    ne = areas.loc["Northeast: Forest Lane / Audelia corridor"]
+    rates = areas.drop("Citywide").open_pct              # each area's open rate
     c1, c2 = st.columns(2)
     with c1:
-        card("Southeast and south Dallas", "This area has 520 of the 1,567 cases and 35% of all open "
-             "cases, with the highest open rate of any area we split out (45.6% vs 43.1% citywide).",
-             "Observation 1", "amber")
+        card("Southeast and south Dallas", f"This area has {int(se.cases)} of the {int(city.cases):,} cases "
+             f"and {se.share_of_all_open:.0f}% of all open cases, with the highest open rate of any area we "
+             f"split out ({se.open_pct}% vs {city.open_pct}% citywide).", "Observation 1", "amber")
     with c2:
-        card("Volume, not rate", "Every area falls between 39% and 46% open. The orange is thick where "
-             "homicides are thick. The Forest Lane / Audelia corridor forms a tight second cluster.",
-             "Observation 2", "")
+        card("Volume, not rate", f"Every area falls between {rates.min():.0f}% and {rates.max():.0f}% open. "
+             f"The orange is thick where homicides are thick. The Forest Lane / Audelia corridor forms a "
+             f"tight second cluster ({int(ne.cases)} cases, {ne.open_pct}% open).", "Observation 2", "")
+    st.dataframe(areas.reset_index(), hide_index=True, width="stretch", column_config={
+        "area": "Area (our own lat/lon boxes)", "cases": "Cases", "open_cases": "Open",
+        "open_pct": st.column_config.NumberColumn("Open (%)", format="%.1f"),
+        "share_of_all_open": st.column_config.NumberColumn("Share of all open (%)", format="%.1f")})
+    st.caption("No demographic breakdown is possible: the Post's Dallas file lists victim age, sex and race "
+               "as \"Unknown\" on every row. Source: Washington Post; areas computed by src/geography.py.")
 
 # --- What-If: the clearance dial, then outside factors ---
 if page == "What-If":
@@ -270,11 +295,36 @@ if page == "Model":
     st.altair_chart(styled(bars, 220), width="stretch")
     st.markdown(load_text("model_notes.md"))               # scores, three sentences, cross-exam notes
 
-# --- Data Gaps & Cleaning ---
+# --- Factor Analysis: week 12 ---
+if page == "Factor Analysis":
+    header("Week 12 · pre-registered", "Is DFW unemployment associated with clearance?",
+           "Our squad's locked hypothesis, the regression, two named confounders and the verdict.")
+    st.markdown(without_title(load_text("factor_writeup.md")))
+
+# --- Data Gaps & Cleaning: the reporting-gap audit, then the cleaning log ---
 if page == "Data Gaps & Cleaning":
     header("Method", "Gaps in the public data, and how we cleaned it",
            "What we found missing or inconsistent in the public sources, what we did about it, and the "
            "Python libraries we used.")
+    gap = load_csv("reporting_gap.csv")                    # from reporting_gap.py
+    long = gap.melt(id_vars="year", value_vars=["fbi_reported", "city_feed"],
+                    var_name="source", value_name="murders")
+    long["source"] = long.source.map({"fbi_reported": "Reported to the FBI", "city_feed": "City public feed"})
+    bars = alt.Chart(long).mark_bar(cornerRadiusEnd=3).encode(
+        x=alt.X("year:O", title="Year"),
+        xOffset="source:N",                                # two bars side by side per year
+        y=alt.Y("murders:Q", title="Murders"),
+        color=alt.Color("source:N", title=None, scale=alt.Scale(
+            domain=["Reported to the FBI", "City public feed"], range=[teal, amber])),
+        tooltip=["year:O", "source:N", "murders:Q"])
+    st.markdown("### The reporting gap, year by year")
+    st.altair_chart(styled(bars, 340), width="stretch")
+    st.caption("2014: the feed starts June 1. 2025: the FBI count is partial. "
+               "Sources: FBI UCR via Murder Accountability Project; City of Dallas Open Data.")
+    audit = without_title(load_text("reporting_gap.md"))  # comparison table + suspicious-year register
+    st.markdown(audit.split("## FBI count vs the city's public feed")[0])   # the intro paragraph
+    with st.expander("Year-by-year table and suspicious-year register", expanded=True):
+        st.markdown("## FBI count vs the city's public feed" + audit.split("## FBI count vs the city's public feed")[1])
     st.markdown(load_text("data_gaps.md"))
 
 # --- Recommendations: the selling point ---

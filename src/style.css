@@ -52,6 +52,10 @@ section[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
 [class*="st-key-rec_"] p { color: #C9D5E3; }
 [class*="st-key-rec_"] strong { color: var(--amber); }
 
+/* headings inside rendered writeups: keep them below the page title's size */
+.stMarkdown h2 { font-size: 1.45rem !important; margin-top: 1.4rem; }
+.stMarkdown h3 { font-size: 1.2rem !important; }
+
 /* markdown tables */
 .stMarkdown table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .stMarkdown th { background: var(--panel-2); color: var(--text); text-align: left; }

@@ -8,8 +8,8 @@ Clearance: reports/dallas_series.csv (FBI UCR via MAP), years 1990–2025. "Clea
 Factor: unemployment rate, Dallas–Fort Worth–Arlington MSA, annual average, not seasonally adjusted (FRED series `LAUMT481910000000003A`) from https://fred.stlouisfed.org/series/LAUMT481910000000003A, downloaded 2026-11-17 by `src/factor.py`. One row per year, 36 rows after merge.
 
 ## Result
-clearance ~ unemployment: coef = +0.0197, p = 0.100, R² = 0.078 (n = 36)
-Lag-1 variant: coef = +0.0239, p = 0.048, R² = 0.113 (n = 35)
+- clearance ~ unemployment: coef = +0.0197, p = 0.100, R² = 0.078 (n = 36)
+- Lag-1 variant: coef = +0.0239, p = 0.048, R² = 0.113 (n = 35)
 
 Read in plain terms: each 1-point rise in the DFW unemployment rate goes with about 2.0 percentage points *higher* clearance the same year (2.4 points the following year). Both signs are the opposite of what we pre-registered. The primary model does not clear p < 0.05. The lag-1 variant barely does (0.048), but it is the second specification we ran and it points against our hypothesis, so we do not treat it as a finding. R² says unemployment accounts for about 8 to 11 percent of the year-to-year variation in clearance.
 
