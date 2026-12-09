@@ -17,25 +17,27 @@ m = folium.Map(location=[32.78, -96.80], zoom_start=11)
 
 # --- Step 3: one dot per case, colored by arrest outcome ---
 for _, row in w.iterrows():                    # _ = row number (unused), row = one case
-    if row.disposition == "Open/No arrest":    # no arrest -> orange
-        color = "orange"
-    else:                                      # closed by arrest or without arrest -> green
-        color = "green"
+    if row.disposition == "Open/No arrest":    # no arrest -> deep red (the dashboard's accent)
+        color = "#A4161A"
+    else:                                      # closed by arrest or without arrest -> warm gray
+        color = "#6E675F"
     folium.CircleMarker(
         location=[row.lat, row.lon],           # where the dot goes
         radius=3, color=color, fill=True, fill_opacity=0.6, weight=1,
     ).add_to(m)                                # put the dot on the map
 
 # --- Step 4: legend, with the counts read from the data instead of typed in ---
+# the <style> line turns the street tiles gray so only the case dots carry color
 n_open = (w.disposition == "Open/No arrest").sum()   # 676
 n_closed = len(w) - n_open                           # 891 = 813 by arrest + 78 without
 legend = f"""
-<div style="position:fixed;bottom:30px;left:30px;background:white;padding:8px 12px;
-border:1px solid #999;font-family:sans-serif;font-size:13px;z-index:9999">
-<b>Dallas homicides 2007–2017</b><br>
-<span style="color:orange">●</span> Open / no arrest ({n_open})<br>
-<span style="color:green">●</span> Closed ({n_closed})<br>
-Source: Washington Post Unsolved Homicide Database
+<style>.leaflet-tile-pane {{ filter: grayscale(1) contrast(0.85) brightness(1.06); }}</style>
+<div style="position:fixed;bottom:28px;left:28px;background:#F5F1EA;padding:10px 14px;
+border-top:2px solid #171614;font-family:Georgia,serif;font-size:13px;color:#171614;z-index:9999;line-height:1.6">
+<b>Dallas homicides, 2007–2017</b><br>
+<span style="color:#A4161A">●</span> Open / no arrest ({n_open})<br>
+<span style="color:#6E675F">●</span> Closed ({n_closed})<br>
+<span style="font-family:monospace;font-size:11px;color:#6E675F">SOURCE: WASHINGTON POST</span>
 </div>"""
 m.get_root().html.add_child(folium.Element(legend))   # pin the legend onto the page
 

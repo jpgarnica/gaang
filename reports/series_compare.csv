@@ -1,0 +1,97 @@
+year,source,reported,cleared,partial,not_cleared,clearance_pct
+1965,FBI,116,109,False,7,94.0
+1966,FBI,120,112,False,8,93.3
+1967,FBI,133,123,False,10,92.5
+1968,FBI,191,171,False,20,89.5
+1969,FBI,230,194,False,36,84.3
+1970,FBI,242,232,False,10,95.9
+1971,FBI,207,200,False,7,96.6
+1972,FBI,192,176,False,16,91.7
+1973,FBI,230,208,False,22,90.4
+1974,FBI,196,135,False,61,68.9
+1975,FBI,237,211,False,26,89.0
+1976,FBI,230,190,False,40,82.6
+1977,FBI,224,183,False,41,81.7
+1978,FBI,230,210,False,20,91.3
+1979,FBI,307,235,False,72,76.5
+1980,FBI,319,230,False,89,72.1
+1981,FBI,298,256,False,42,85.9
+1982,FBI,306,226,False,80,73.9
+1983,FBI,268,207,False,61,77.2
+1984,FBI,294,215,False,79,73.1
+1985,FBI,301,212,False,89,70.4
+1986,FBI,347,223,False,124,64.3
+1987,FBI,323,222,False,101,68.7
+1988,FBI,366,253,False,113,69.1
+1989,FBI,351,266,False,85,75.8
+1990,FBI,447,313,False,134,70.0
+1991,FBI,500,350,False,150,70.0
+1992,FBI,387,297,False,90,76.7
+1993,FBI,317,248,False,69,78.2
+1994,FBI,295,202,False,93,68.5
+1995,FBI,276,207,False,69,75.0
+1996,FBI,217,154,False,63,71.0
+1997,FBI,209,154,False,55,73.7
+1998,FBI,252,144,False,108,57.1
+1999,FBI,191,128,False,63,67.0
+2000,FBI,231,131,False,100,56.7
+2001,FBI,240,126,False,114,52.5
+2002,FBI,196,122,False,74,62.2
+2003,FBI,226,145,False,81,64.2
+2004,FBI,248,147,False,101,59.3
+2005,FBI,202,150,False,52,74.3
+2006,FBI,187,151,False,36,80.7
+2007,FBI,200,116,False,84,58.0
+2008,FBI,170,111,False,59,65.3
+2009,FBI,166,109,False,57,65.7
+2010,FBI,148,97,False,51,65.5
+2011,FBI,133,86,False,47,64.7
+2012,FBI,154,89,False,65,57.8
+2013,FBI,143,86,False,57,60.1
+2014,FBI,116,67,False,49,57.8
+2015,FBI,136,81,False,55,59.6
+2016,FBI,171,85,False,86,49.7
+2017,FBI,167,133,False,34,79.6
+2018,FBI,153,61,False,92,39.9
+2019,FBI,201,119,False,82,59.2
+2020,FBI,247,130,False,117,52.6
+2021,FBI,206,125,False,81,60.7
+2022,FBI,206,96,False,110,46.6
+2023,FBI,242,116,False,126,47.9
+2024,FBI,180,83,False,97,46.1
+2025,FBI,139,72,True,67,51.8
+2014,City feed,44,27,True,17,61.4
+2015,City feed,70,32,False,38,45.7
+2016,City feed,122,61,False,61,50.0
+2017,City feed,119,66,False,53,55.5
+2018,City feed,74,37,False,37,50.0
+2019,City feed,86,49,False,37,57.0
+2020,City feed,102,52,False,50,51.0
+2021,City feed,92,33,False,59,35.9
+2022,City feed,111,53,False,58,47.7
+2023,City feed,115,62,False,53,53.9
+2024,City feed,93,43,False,50,46.2
+2025,City feed,85,50,False,35,58.8
+2014,City feed (arrest only),44,25,True,19,56.8
+2015,City feed (arrest only),70,27,False,43,38.6
+2016,City feed (arrest only),122,44,False,78,36.1
+2017,City feed (arrest only),119,53,False,66,44.5
+2018,City feed (arrest only),74,24,False,50,32.4
+2019,City feed (arrest only),86,35,False,51,40.7
+2020,City feed (arrest only),102,44,False,58,43.1
+2021,City feed (arrest only),92,27,False,65,29.3
+2022,City feed (arrest only),111,36,False,75,32.4
+2023,City feed (arrest only),115,46,False,69,40.0
+2024,City feed (arrest only),93,31,False,62,33.3
+2025,City feed (arrest only),85,30,False,55,35.3
+2007,Washington Post,194,95,False,99,49.0
+2008,Washington Post,168,97,False,71,57.7
+2009,Washington Post,164,81,False,83,49.4
+2010,Washington Post,147,87,False,60,59.2
+2011,Washington Post,135,70,False,65,51.9
+2012,Washington Post,151,81,False,70,53.6
+2013,Washington Post,139,78,False,61,56.1
+2014,Washington Post,121,52,False,69,43.0
+2015,Washington Post,131,74,False,57,56.5
+2016,Washington Post,172,78,False,94,45.3
+2017,Washington Post,45,20,True,25,44.4

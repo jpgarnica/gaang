@@ -1,11 +1,11 @@
 Based on the data, here is what we think could lower Dallas's homicide rate if the city tracked this or did this differently. Each idea starts from something we found in the data. None of them is a proven cause. They are the next things worth tracking, funding and testing.
 
 ## 1. Publish every homicide, with its case status, in one public dataset
-**What we found:** the city's public police incident feed shows only 38–71% of the murders Dallas reported to the FBI each year from 2014 to 2025. The feed also has no field saying whether a case was ever solved.
+**What we found:** the city's public police incident feed shows only 38–71% of the murders Dallas reported to the FBI each year from 2014 to 2025. The feed does record each case's status (open, cleared by arrest, cleared by exceptional means), but only for the murders it includes, and only as a snapshot of today, not the date each case was cleared.
 
-**What to track or change:** a homicide-only open dataset with one row per victim, updated when a case is cleared, whose yearly total matches what Dallas reports to the FBI.
+**What to track or change:** a homicide-only open dataset with one row per victim, whose yearly total matches what Dallas reports to the FBI, with the date each case was cleared and how.
 
-**Why it could help:** the city can't manage what it can't count. Open-case counts by beat would let the council and residents see where investigations stall, and fund those areas first.
+**Why it could help:** the city can't manage what it can't count. Complete open-case counts by beat would let the council and residents see where investigations stall, and fund those areas first.
 
 ## 2. Record the circumstances of every killing (with no names)
 **What we found:** in the Washington Post's 1,567 Dallas cases, victim age, sex and race are "Unknown" on every row, and there is no weapon or victim–offender relationship. With only time and place to go on, none of our three models predicted unsolved cases better than a simple guess (best test accuracy 0.518 vs 0.538 for always guessing "unsolved").
@@ -22,7 +22,7 @@ Based on the data, here is what we think could lower Dallas's homicide rate if t
 **Why it could help:** the problem looks like volume, not neighborhood. Matching investigative capacity to where cases concentrate would mean fewer cases per detective in the busiest areas. This is a hypothesis to test, not a finding: citywide, years with more murders did not have lower clearance (r = 0.07 over 1965–2024), so staffing data is the missing piece.
 
 ## 4. Make the clearance number trustworthy
-**What we found:** clearance jumped to 80% in 2017 and fell to 40% in 2018, the two biggest one-year swings in 60 years. That looks like a change in how clearances were counted, not in policing. The FBI number also mixes arrests with "exceptional" clearances; the Post found 78 Dallas cases closed without an arrest.
+**What we found:** in the FBI numbers, clearance jumped to 80% in 2017 and fell to 40% in 2018, the two biggest one-year swings in 60 years. The city's own feed shows no such swing: 50.0%, 55.5% and 50.0% for 2016–2018. That points to a change in how clearances were reported to the FBI, not in policing. The FBI number also mixes arrests with "exceptional" clearances; the Post found 78 Dallas cases closed without an arrest.
 
 **What to track or change:** report arrests and exceptional clearances as separate numbers, and publish a note whenever the counting method changes.
 

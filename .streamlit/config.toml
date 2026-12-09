@@ -1,11 +1,11 @@
-# Streamlit theme for the dashboard ("civic dark").
+# Streamlit theme for the dashboard ("editorial case study").
 # Streamlit reads this file automatically when it is started from the repo root.
 [theme]
-base = "dark"
-primaryColor = "#2EC4B6"              # teal: sliders, selected menu item, links
-backgroundColor = "#0E1726"           # deep navy page
-secondaryBackgroundColor = "#16243A"  # sidebar, inputs, table headers
-textColor = "#E6EDF5"
+base = "light"
+primaryColor = "#A4161A"              # deep red: sliders, selected controls, links
+backgroundColor = "#F5F1EA"           # warm off-white paper
+secondaryBackgroundColor = "#ECE6DB"  # sidebar, inputs
+textColor = "#171614"                 # ink
 font = "sans-serif"
 
 [browser]

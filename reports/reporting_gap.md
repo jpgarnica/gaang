@@ -31,8 +31,8 @@ Over the full years 2015–2024, the feed holds **51.5%** of the murders reporte
 
 | Year | Flag | Evidence | Status |
 |---|---|---|---|
-| 2017 | Clearance jumps in one year | 49.7% in 2016 → 79.6% in 2017 | Unexplained. Likely a change in how clearances were counted or reported. |
-| 2018 | Clearance falls the next year | 79.6% in 2017 → 39.9% in 2018 | Unexplained. The biggest one-year move in the series; read 2017 and 2018 together. |
+| 2017 | Clearance jumps in one year | 49.7% in 2016 → 79.6% in 2017 | Likely a reporting change. The city feed's own status field shows 50.0%, 55.5% and 50.0% for 2016–2018: no spike. |
+| 2018 | Clearance falls the next year | 79.6% in 2017 → 39.9% in 2018 | Read with 2017. The biggest one-year move in the series; the city feed shows 50.0% for 2018, no matching drop. |
 | 2007 | Start of a multi-year slide | 80.7% in 2006 → 58.0% in 2007 | Open. Coincides with the 2007–2011 decline; not tested. |
 | 1974 | One-year dip and rebound | 90.4% → 68.9% → 89.0% (1973–75) | Open. Too early for any source we have to check. |
 | 2025 | Partial year | 139 murders reported so far | Expected. Still being reported; excluded from rankings and fits. |

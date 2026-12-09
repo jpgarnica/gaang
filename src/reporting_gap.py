@@ -51,11 +51,15 @@ top_beats.to_csv("reports/top_beats.csv", index=False)
 # --- Step 4: the suspicious-year register, from the FBI series ---
 s = series.set_index("year")
 pct = (s.clearance * 100).round(1)                  # clearance in percent, by year
+compare = pd.read_csv("reports/series_compare.csv")   # from compare.py: the city feed's own clearance rate
+city_pct = compare[compare.source == "City feed"].set_index("year").clearance_pct
 register = [   # year, what is suspicious, the evidence (computed), status
     (2017, "Clearance jumps in one year", f"{pct[2016]}% in 2016 → {pct[2017]}% in 2017",
-     "Unexplained. Likely a change in how clearances were counted or reported."),
+     f"Likely a reporting change. The city feed's own status field shows {city_pct[2016]}%, "
+     f"{city_pct[2017]}% and {city_pct[2018]}% for 2016–2018: no spike."),
     (2018, "Clearance falls the next year", f"{pct[2017]}% in 2017 → {pct[2018]}% in 2018",
-     "Unexplained. The biggest one-year move in the series; read 2017 and 2018 together."),
+     f"Read with 2017. The biggest one-year move in the series; the city feed shows "
+     f"{city_pct[2018]}% for 2018, no matching drop."),
     (2007, "Start of a multi-year slide", f"{pct[2006]}% in 2006 → {pct[2007]}% in 2007",
      "Open. Coincides with the 2007–2011 decline; not tested."),
     (1974, "One-year dip and rebound", f"{pct[1973]}% → {pct[1974]}% → {pct[1975]}% (1973–75)",

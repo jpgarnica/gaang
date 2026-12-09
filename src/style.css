@@ -1,64 +1,90 @@
-/* src/style.css: the dashboard's look. app.py reads this file and injects it into the page. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+/* src/style.css: the dashboard's look ("editorial case study"). app.py injects this file into the page. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root {
-  --navy: #0E1726;
-  --panel: #16243A;
-  --panel-2: #1C2E48;
-  --line: #24364F;
-  --text: #E6EDF5;
-  --muted: #8FA3BF;
-  --teal: #2EC4B6;
-  --amber: #F6AE2D;
+  --paper: #F5F1EA;
+  --paper-2: #ECE6DB;
+  --ink: #171614;
+  --muted: #6E675F;
+  --rule: #D8D0C4;
+  --red: #A4161A;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
 }
 
 /* text only: icons use their own font, so they are not listed here */
-html, body, .stMarkdown, p, li, td, th, label, input { font-family: 'Inter', sans-serif; }
-h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -0.01em; }
-.block-container { padding-top: 3.6rem; max-width: 1200px; }
+html, body, .stMarkdown, p, li, td, th, label, input { font-family: var(--sans); }
+h1, h2, h3, h4 { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -0.01em; color: var(--ink); }
+.block-container { padding-top: 3.4rem; max-width: 1080px; }
 
-/* sidebar */
-section[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
-.brand { padding: 0.2rem 0 1rem 0; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
-.brand .mark { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--text); line-height: 1.2; }
-.brand .mark span { color: var(--teal); }
-.brand .sub { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
-.side-note { color: var(--muted); font-size: 0.75rem; border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 1.2rem; line-height: 1.5; }
+/* ---------- sidebar: a quiet index ---------- */
+section[data-testid="stSidebar"] { border-right: 1px solid var(--rule); }
+.brand { padding: 0.4rem 0 1.2rem 0; border-bottom: 2px solid var(--ink); margin-bottom: 1.1rem; }
+.brand .mark { font-family: var(--serif); font-size: 1.55rem; line-height: 1.1; color: var(--ink); }
+.brand .mark em { color: var(--red); font-style: italic; }
+.brand .sub { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.6rem; text-transform: uppercase; }
+/* the page menu: hide the radio dots, show numbered index entries */
+section[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:first-child { display: none; }   /* the dot */
+section[data-testid="stSidebar"] [role="radiogroup"], section[data-testid="stSidebar"] [data-testid="stRadio"] > div { gap: 0; width: 100%; display: flex; flex-direction: column; }
+section[data-testid="stSidebar"] [data-testid="stRadioOption"] { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); width: 100%; margin: 0; cursor: pointer; }
+section[data-testid="stSidebar"] [data-testid="stRadioOption"] p { font-family: var(--serif); font-size: 1.15rem; color: var(--muted); white-space: pre; }
+section[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover p { color: var(--ink); }
+section[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] p { color: var(--red); }
+.side-note { font-family: var(--mono); font-size: 0.66rem; line-height: 1.6; color: var(--muted); margin-top: 1.4rem; text-transform: uppercase; letter-spacing: 0.04em; }
 
-/* page header */
-.eyebrow { color: var(--teal); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.2rem; }
-.page-title { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--text); line-height: 1.15; margin: 0 0 0.4rem 0; }
-.lede { color: var(--muted); font-size: 1.02rem; max-width: 62rem; line-height: 1.6; margin-bottom: 1.4rem; }
+/* ---------- page header ---------- */
+.kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 0.6rem; }
+.title { font-family: var(--serif); font-size: 3rem; line-height: 1.05; color: var(--ink); margin: 0 0 0.9rem 0; font-weight: 500; letter-spacing: -0.02em; }
+.dek { font-family: var(--serif); font-size: 1.22rem; line-height: 1.5; color: var(--muted); max-width: 46rem; margin-bottom: 1.6rem; }
 
-/* KPI cards */
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; margin: 0.4rem 0 1.4rem 0; }
-.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; border-top: 3px solid var(--teal); }
-.kpi.amber { border-top-color: var(--amber); }
-.kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.kpi .value { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--text); margin: 0.25rem 0 0.15rem 0; }
-.kpi .note { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+/* ---------- pull quote (the hook) ---------- */
+.pull { font-family: var(--serif); font-size: 1.6rem; line-height: 1.35; color: var(--ink); border-left: 3px solid var(--red); padding: 0.2rem 0 0.2rem 1.3rem; margin: 0.4rem 0 2rem 0; max-width: 52rem; }
+.pull b { color: var(--red); font-weight: 500; }
 
-/* content cards */
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 0.9rem; }
-.card h4 { margin: 0 0 0.4rem 0; color: var(--text); font-size: 1.05rem; }
-.card p { color: var(--muted); margin: 0; line-height: 1.55; font-size: 0.93rem; }
-.card .tag { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--navy); background: var(--teal); border-radius: 4px; padding: 0.1rem 0.45rem; margin-bottom: 0.5rem; font-weight: 600; }
-.card .tag.amber { background: var(--amber); }
-.callout { border-left: 3px solid var(--amber); background: rgba(246, 174, 45, 0.07); padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; color: var(--text); margin: 0.6rem 0 1.2rem 0; line-height: 1.55; }
+/* ---------- figures: big numerals separated by hairlines ---------- */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 0.6rem 0 2.2rem 0; }
+.figure { padding: 1rem 1.2rem 1.1rem 0; }
+.figure + .figure { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+.figure .num { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--ink); }
+.figure .num.red { color: var(--red); }
+.figure .lab { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-top: 0.6rem; }
+.figure .fnote { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.4; }
 
-/* recommendation cards: app.py gives each container a key "rec_N", which becomes the class st-key-rec_N */
-[class*="st-key-rec_"] { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 1.1rem 1.3rem; }
-[class*="st-key-rec_"] h4 { color: var(--text); }
-[class*="st-key-rec_"] p { color: #C9D5E3; }
-[class*="st-key-rec_"] strong { color: var(--amber); }
+/* ---------- numbered section headers ---------- */
+.section { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--ink); padding-top: 0.8rem; margin: 2.6rem 0 0.4rem 0; }
+.section .n { font-family: var(--mono); font-size: 0.78rem; color: var(--red); letter-spacing: 0.06em; }
+.section .t { font-family: var(--serif); font-size: 1.75rem; color: var(--ink); line-height: 1.15; }
+.section-dek { color: var(--muted); font-size: 0.98rem; line-height: 1.55; max-width: 48rem; margin: 0.2rem 0 1rem 0; }
 
-/* headings inside rendered writeups: keep them below the page title's size */
+/* ---------- margin notes and numbered findings ---------- */
+.note { font-size: 0.9rem; line-height: 1.55; color: var(--muted); border-left: 1px solid var(--red); padding-left: 0.9rem; margin: 0.8rem 0 1.2rem 0; }
+.note b { color: var(--ink); font-weight: 600; }
+.finding { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.4rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.finding .fn { font-family: var(--serif); font-size: 2rem; color: var(--red); line-height: 1; }
+.finding h4 { margin: 0 0 0.35rem 0; font-size: 1.15rem; }
+.finding p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 0.93rem; }
+
+/* recommendation entries: app.py gives each a key "rec_N", which becomes the class st-key-rec_N */
+[class*="st-key-rec_"] { border-top: 1px solid var(--rule); padding: 1.1rem 0 0.4rem 0; }
+.rec-title { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; color: var(--ink); margin: 0 0 0.5rem 0; }
+.rec-title span { font-family: var(--serif); font-size: 1.4rem; color: var(--red); margin-right: 0.7rem; }
+[class*="st-key-rec_"] p { color: #3B3733; line-height: 1.6; }
+[class*="st-key-rec_"] strong { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); font-weight: 500; }
+
+/* ---------- ruled tables (markdown tables and app-built tables) ---------- */
+.stMarkdown table, table.ruled { border-collapse: collapse; width: 100%; font-size: 0.88rem; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin: 0.4rem 0 1rem 0; }
+.stMarkdown th, table.ruled th { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 500; text-align: left; background: transparent !important; border: none !important; border-bottom: 1px solid var(--ink) !important; padding: 0.55rem 0.7rem 0.45rem 0; }
+.stMarkdown td, table.ruled td { border: none !important; border-bottom: 1px solid var(--rule) !important; padding: 0.55rem 0.7rem 0.55rem 0; color: #2A2724; vertical-align: top; }
+table.ruled td.num, table.ruled th.num { text-align: right; font-family: var(--mono); }
+table.ruled tr.hl td { color: var(--red); }
+.stMarkdown code { font-family: var(--mono); color: var(--red); background: rgba(164, 22, 26, 0.06); font-size: 0.82em; }
 .stMarkdown h2 { font-size: 1.45rem !important; margin-top: 1.4rem; }
-.stMarkdown h3 { font-size: 1.2rem !important; }
+.stMarkdown h3 { font-size: 1.25rem !important; margin-top: 1.2rem; }
 
-/* markdown tables */
-.stMarkdown table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-.stMarkdown th { background: var(--panel-2); color: var(--text); text-align: left; }
-.stMarkdown th, .stMarkdown td { border: 1px solid var(--line) !important; padding: 0.5rem 0.7rem; }
-.stMarkdown td { color: #C9D5E3; }
-.stMarkdown code { color: var(--amber); background: rgba(246, 174, 45, 0.08); }
+/* ---------- widgets ---------- */
+[data-testid="stWidgetLabel"] p { font-family: var(--mono) !important; font-size: 0.68rem !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stCaption, [data-testid="stCaptionContainer"] { font-size: 0.8rem; color: var(--muted); }
+details { border: none !important; border-top: 1px solid var(--rule) !important; border-radius: 0 !important; }
+details summary p { font-family: var(--mono) !important; font-size: 0.75rem !important; letter-spacing: 0.06em; text-transform: uppercase; }
+iframe { border-top: 2px solid var(--ink) !important; }

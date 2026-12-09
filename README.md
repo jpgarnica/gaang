@@ -41,6 +41,7 @@ python -m src.factor          # DFW unemployment regression (summaries print to 
 python -m src.predict         # reports/feature_importances.csv
 python -m src.highlights      # murders_by_year, clearance_extremes, headline_numbers
 python -m src.whatif_data     # DART, home prices, poverty -> whatif_factors, whatif_fits
+python -m src.compare         # FBI vs city feed vs Post, by year -> reports/series_compare.csv
 python -m src.reporting_gap   # reports/reporting_gap.md (+ .csv, summary, top_beats)
 python -m src.geography       # reports/map_areas.csv
 streamlit run src/app.py      # http://localhost:8501
@@ -58,14 +59,14 @@ The dashboard reads only committed files in `reports/`, so it also runs on a fre
 - What-If page: FTA National Transit Database, Complete Monthly Ridership (`8bui-9xvu`, DART = NTD id 60056); FRED house price index for Dallas–Plano–Irving (`ATNHPIUS19124Q`); FRED/Census poverty estimate for Dallas County (`PPAATX48113A156NCEN`). All accessed 2026-12-08.
 
 ### Definitions
-- **FBI "cleared":** arrest OR exceptional clearance. Used on the Series, Murders and What-If pages and in `dallas_series.csv`.
-- **WaPo "closed by arrest":** arrest only. Used on the Map and Model pages.
+- **FBI "cleared":** arrest OR exceptional clearance. Used for the FBI line on Series, the What-If page and `dallas_series.csv`. The city feed's status field (Clear by Arrest, Clear by Exceptional Arrest) gives the same definition for 2014–2025.
+- **WaPo "closed by arrest":** arrest only. Used on the Map and Model pages and for the Post line on Series.
 - The two are not interchangeable. Where both appear, the axis label or caption says which.
 
 ### Known gaps
 - 2025 is a partial year in the FBI series. It is marked on every chart and left out of rankings and fits.
 - The city's public incident feed shows 51.5% of the murders reported to the FBI over 2015–2024 (37.9–71.3% by year). Candidate explanations: privacy filtering, reclassification after export, one row covering several victims, and the feed being a research copy rather than the system of record. We tested the multiple-victim explanation in part (it cannot close the gap); we could not test the others. Full audit: `reports/reporting_gap.md`.
-- The FBI series has a suspicious 2017–2018 swing (79.6% then 39.9% clearance), most likely a reporting change. See the suspicious-year register in `reports/reporting_gap.md`.
+- The FBI series has a suspicious 2017–2018 swing (79.6% then 39.9% clearance), most likely a reporting change: the city feed's own status field shows 50.0%, 55.5% and 50.0% for 2016–2018. See the suspicious-year register in `reports/reporting_gap.md`.
 - WaPo coverage ends early 2017; 2017 has 45 cases. Victim age, sex and race are "Unknown" on every Dallas row, so no demographic breakdown is possible.
 - Rows quarantined from the city feed for an impossible service year: 0 in our pull.
 
