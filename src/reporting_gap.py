@@ -88,7 +88,9 @@ for row in gap.itertuples():
 lines += ["", f"Over the full years 2015–2024, the feed holds **{summary.value[4]}%** of the murders "
           f"reported to the FBI (range {gap.city_pct_of_fbi.min()}–{gap.city_pct_of_fbi.max()}% across "
           f"2014–2025). Rows removed for an impossible year: {quarantined}.", "",
-          "**Possible reasons.** (1) Some cases are held back for privacy. (2) Some killings are first "
+          "**Possible reasons.** (1) The city leaves some cases out on purpose. Its description of the "
+          "dataset says that, for privacy, it filters out offenses where a victim or suspect is under 17, "
+          "and sexually oriented offenses, before publishing ([Dallas Police public data](https://www3.dallascityhall.com/publicdata/index.html)). Any murder involving someone under 17 is missing by design. (2) Some killings are first "
           "logged as another crime, like an assault, and updated to murder after the public copy is made. "
           "(3) One row can cover several victims. (4) The feed is a public copy, not the police's official "
           "record; the city points to its DPD Crime Analytics Dashboard for official numbers.",
@@ -97,7 +99,9 @@ lines += ["", f"Over the full years 2015–2024, the feed holds **{summary.value
           "several victims. Even at three victims each, that adds at most "
           f"{2 * multi_rows} uncounted victims, against {int(gap.missing_from_feed.sum()):,} murders missing "
           "from the feed in 2014–2025, so it can't explain the gap. **What we couldn't check:** "
-          "reasons 1, 2 and 4, which need the city's internal records. We did not scale up or adjust "
+          "how many murders each of reasons 1, 2 and 4 removes, which needs the city's internal records. "
+          "Reason 1 is documented by the city, but the cases it removes are, by design, not in the "
+          "public data to count. We did not scale up or adjust "
           "the feed's numbers to match.", "",
           "## Years in the FBI numbers that need explaining", "",
           "| Year | What happened | The numbers | What we think |", "|---|---|---|---|"]

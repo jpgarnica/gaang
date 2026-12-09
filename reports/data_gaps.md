@@ -2,7 +2,7 @@
 
 | Gap | Evidence | What it means |
 |---|---|---|
-| The city's public feed is missing about half of all murders | 38–71% of the FBI count each year, 2014–2025 (2020: 102 in the feed vs 247 reported to the FBI) | Public counts by neighborhood are too low. The feed is a public copy filtered for privacy, not the police's official record. |
+| The city's public feed is missing about half of all murders | 38–71% of the FBI count each year, 2014–2025 (2020: 102 in the feed vs 247 reported to the FBI) | Public counts by neighborhood are too low. The feed is a filtered public copy, not the police's official record. The city says it leaves out any offense where a victim or suspect is under 17, so those murders are missing by design ([Dallas Police public data](https://www3.dallascityhall.com/publicdata/index.html)). |
 | Case status in the city feed is a snapshot | The `status` field shows each case as it stood on the day we downloaded it, not the date it was solved. 15 rows say only "Closed/Cleared", which doesn't say how | City clearance rates for recent years will rise as more cases are solved. We count the 15 unclear rows as not cleared |
 | No victim details in the Post's Dallas file | Age, sex and race read "Unknown" on all 1,567 rows | Our models had only time and place to learn from |
 | Two definitions of "cleared" | The FBI counts arrests plus "exceptional" clearances; the Post counts arrests only (78 Dallas cases were closed without an arrest) | Clearance rates from different sources can't be compared directly |
