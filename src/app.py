@@ -217,6 +217,9 @@ if page == "Series":
          "will rise as more cases are solved. The FBI credits a solved case to the year it was solved, even if the "
          "killing was years earlier, so its past years don't change later. That is one reason its rate can run "
          "higher, and why a burst of old cases closed in one year can make that year spike.")
+    note("<b>Suspicious years: 2017–2018.</b> In the FBI numbers, Dallas's clearance rate jumps from 49.7% to 79.6% "
+         "in 2017, then falls to 39.9% in 2018, the biggest swings in 60 years (the dashed line). The city's own data "
+         "shows 50.0%, 55.5% and 50.0% for 2016–2018. Read those two FBI years with caution.")
     with st.expander("The numbers behind this chart"):
         field = {"Clearance rate": "clearance_pct", "Murders reported": "reported"}.get(measure, "not_cleared")
         table = data.pivot(index="year", columns="source", values=field).reset_index()
@@ -272,11 +275,6 @@ if page == "Series":
          "still coming in.")
     with st.expander("Why might the public records be missing murders?"):
         st.markdown("**Possible reasons.**" + parts[1].split("**Possible reasons.**")[1])
-
-    # ---- 04 The FBI years that need explaining ----
-    section("04", "Years in the FBI numbers that need explaining", "Years where Dallas's FBI clearance rate jumps or "
-            "drops in a way the record alone can't explain. Keep them in mind when reading the clearance chart in section 01.")
-    st.markdown(parts[2].split("\n", 1)[1])                  # the register table, without its heading
 
 # =====================================================================================
 # 02 MAP
