@@ -1,44 +1,40 @@
 ### Gaps we found in the public data
 
-| Gap | Evidence | What it means |
-|---|---|---|
-| The city's public feed is missing about half of all murders | 38–71% of the FBI count each year, 2014–2025 (2020: 102 in the feed vs 247 reported to the FBI) | Public counts by neighborhood are too low. The feed is a filtered public copy, not the police's official record. The city says it leaves out any offense where a victim or suspect is under 17, so those murders are missing by design ([Dallas Police public data](https://www3.dallascityhall.com/publicdata/index.html)). |
-| Case status in the city feed is a snapshot | The `status` field shows each case as it stood on the day we downloaded it, not the date it was solved. 15 rows say only "Closed/Cleared", which doesn't say how | City clearance rates for recent years will rise as more cases are solved. We count the 15 unclear rows as not cleared |
-| No victim details in the Post's Dallas file | Age, sex and race read "Unknown" on all 1,567 rows | Our models had only time and place to learn from |
-| Two definitions of "cleared" | The FBI counts arrests plus "exceptional" clearances; the Post counts arrests only (78 Dallas cases were closed without an arrest) | Clearance rates from different sources can't be compared directly |
-| A suspicious swing in the FBI series | 80% clearance in 2017, then 40% in 2018; the city's own feed shows 50.0%, 55.5%, 50.0% for 2016–2018 | The FBI credits a solved case to the year it was solved, not the year of the killing. The jump could be a reporting change or a burst of older cases closed in 2017; the public data can't tell which. Either way, it throws off any trend that includes those years |
-| Incomplete years | 2025 FBI counts are still being reported; the Post's 2017 has only 45 cases | Incomplete years are marked on the chart and left out of rankings and trend lines |
-| No public detective staffing table | We found no yearly count of DPD homicide detectives | We can't test whether detectives with fewer cases solve more of them |
-| The city's crime category starts late | The standard crime-category column (`nibrs_crime_category`) is filled in only from 2017 on | We find murders by the offense description instead, which covers every year |
+| Gap | What it means for this project |
+|---|---|
+| The city's public data holds only 38–71% of the murders Dallas reports to the FBI each year | Public counts are too low. Part of the gap is by design: the city leaves out any offense where a victim or suspect is under 17 ([Dallas Police public data](https://www3.dallascityhall.com/publicdata/index.html)). See The reporting gap on the Series page. |
+| City case status is a snapshot from the day we downloaded it | City clearance rates for recent years will rise as more cases are solved. 15 rows say only "Closed/Cleared" without saying how; we count them as not cleared. |
+| The Post's Dallas file has no victim age, sex or race, no weapon and no victim–killer relationship | The models had only time and place to learn from. |
+| FBI clearance jumps to 80% in 2017 and falls to 40% in 2018 | The public data can't explain it, so we flag those years rather than trust them. |
+| Incomplete years: the FBI's 2025 and the Post's 2017 | Marked on the charts and left out of rankings and trend lines. |
+| No public count of Dallas homicide detectives by year | We can't test whether detectives with fewer cases solve more of them. |
 
 ### Problems we solved, and how we cleaned the data
 
-| Problem | How we fixed it | Library | Script |
-|---|---|---|---|
-| "Dallas" matches four agencies (TX, GA, NC, OR) in the FBI archive | Filtered on the FBI agency code `TXDPD00` instead of the name | pandas | `series.py` |
-| The documented column names were wrong (real names: `YEAR`, `MRD`, `CLR`) | Printed the columns before writing any analysis | pandas | `series.py` |
-| The Post's file isn't UTF-8 and crashed on load | Read it with `encoding="latin-1"` | pandas | `get_data.py` |
-| Victim names in the Post's file | Dropped both name columns on load; no names in any output | pandas | `get_data.py` |
-| The city API returns at most 5,000 rows per request | Paged with `$limit`/`$offset` and a stable `$order` | requests | `fetch_city.py` |
-| Calling the API repeatedly is slow and rate-limited | Saved the raw JSON once and reused it on every rerun | json, pathlib | `fetch_city.py` |
-| Locations came as a nested dict that SQL can't store | Flattened it into `lat` and `lon` columns | pandas | `fetch_city.py` |
-| The service year was stored as text | Converted it to a number before grouping | pandas | `fetch_city.py` |
-| The city data needed fast, repeatable queries | Stored it in a local SQLite database, `case.db` | sqlite3 | `fetch_city.py` |
-| API tokens must never be committed | Read from a gitignored `.env` file | python-dotenv | `fetch_city.py` |
-| FRED marks missing values with "." | Converted with `errors="coerce"` so "." becomes blank | pandas | `factor.py`, `whatif_data.py` |
-| Home prices are quarterly and DART ridership is monthly | Averaged quarters and summed months into one row per year; dropped part-years | pandas | `whatif_data.py` |
-| A year missing from the trend chart could be silently bridged | Reindexed to every year so a gap would show as a break | pandas, matplotlib | `charts.py` |
+| Problem | How we fixed it | Script |
+|---|---|---|
+| "Dallas" matches four police agencies (Texas, Georgia, North Carolina, Oregon) in the FBI file | Filtered on the Texas agency code `TXDPD00` instead of the name | `series.py` |
+| The FBI file's real column names (`YEAR`, `MRD`, `CLR`) didn't match the documentation | Printed the columns before writing any analysis | `series.py` |
+| The Post's file crashed on load because it isn't standard text encoding | Read it with `encoding="latin-1"` | `get_data.py` |
+| The Post's file includes victim names | Dropped both name columns on load; no names appear anywhere | `get_data.py` |
+| The city's API returns at most 5,000 rows per request | Requested the data in pages, in a fixed order, until none were left | `fetch_city.py` |
+| Calling the API on every run is slow and rate-limited | Saved the download once and loaded it into a local SQLite database, `case.db` | `fetch_city.py` |
+| City locations arrive nested, and years arrive as text | Split locations into `lat` and `lon` columns and converted years to numbers | `fetch_city.py` |
+| The city's crime-category column is only filled in from 2017 on | Found murders by the offense description instead, which covers every year | `fetch_city.py` |
+| The API token must never be committed | Read it from a `.env` file that git ignores | `fetch_city.py` |
+| FRED marks missing values with "." | Converted "." to blank before doing any math | `factor.py`, `whatif_data.py` |
+| Home prices are quarterly and DART ridership is monthly | Combined both into one row per year and dropped part-years | `whatif_data.py` |
+| The 62 city murders logged at exactly 12:00 am have no real time | Left them out of the curfew counts | `curfew_data.py` |
 
 ### The libraries
 
 | Library | What we used it for |
 |---|---|
 | **pandas** | Loading, filtering, merging and reshaping every dataset |
-| **requests** | Downloading from the FBI/MAP, Post, City of Dallas, FRED and FTA sources |
-| **sqlite3** | The local case database built from the city feed |
-| **json**, **pathlib** | Saving raw downloads once and reusing them |
+| **requests** | Downloading every source |
+| **sqlite3**, **json**, **pathlib** | The local city database and the saved downloads |
 | **python-dotenv** | Keeping the city API token out of the code |
-| **statsmodels** | The trend lines behind the unemployment, DART, home-price and poverty comparisons |
+| **statsmodels** | The regressions behind the unemployment, DART, home-price and poverty comparisons |
 | **scikit-learn** | The three models on the Model page |
 | **matplotlib**, **folium** | The trend chart image and the case map |
 | **Streamlit**, **Altair** | This dashboard and its charts |
