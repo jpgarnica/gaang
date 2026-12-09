@@ -2,14 +2,14 @@
 
 | Gap | Evidence | What it means |
 |---|---|---|
-| The city's public feed is missing about half of all murders | 38–71% of the FBI count each year, 2014–2025 (2020: 102 in the feed vs 247 reported to the FBI) | Public counts by beat or neighborhood undercount. The feed is a research copy filtered for privacy, not the system of record. |
-| Case status in the city feed is a snapshot | The `status` field shows each case as of the download, not the date it was cleared; 15 rows read "Closed/Cleared", which matches neither definition clearly | City clearance rates for recent years will rise as cases close; the 15 ambiguous rows are counted as not cleared |
+| The city's public feed is missing about half of all murders | 38–71% of the FBI count each year, 2014–2025 (2020: 102 in the feed vs 247 reported to the FBI) | Public counts by neighborhood are too low. The feed is a public copy filtered for privacy, not the police's official record. |
+| Case status in the city feed is a snapshot | The `status` field shows each case as it stood on the day we downloaded it, not the date it was solved. 15 rows say only "Closed/Cleared", which doesn't say how | City clearance rates for recent years will rise as more cases are solved. We count the 15 unclear rows as not cleared |
 | No victim details in the Post's Dallas file | Age, sex and race read "Unknown" on all 1,567 rows | Our models had only time and place to learn from |
 | Two definitions of "cleared" | The FBI counts arrests plus "exceptional" clearances; the Post counts arrests only (78 Dallas cases were closed without an arrest) | Clearance rates from different sources can't be compared directly |
-| A suspicious swing in the FBI series | 80% clearance in 2017, then 40% in 2018; the city's own feed shows 50.0%, 55.5%, 50.0% for 2016–2018 | Almost certainly a reporting change in the FBI numbers; it adds noise to every trend |
-| Partial years | 2025 FBI counts are still being reported; the Post's 2017 has only 45 cases | Partial years are marked and kept out of rankings and fits |
-| No public detective staffing table | We found no yearly count of DPD homicide detectives | Caseload per detective, a likely driver of clearance, can't be tested |
-| A short NIBRS window in the city feed | `nibrs_crime_category` is filled in only from 2017 onward | We filter on the offense description instead |
+| A suspicious swing in the FBI series | 80% clearance in 2017, then 40% in 2018; the city's own feed shows 50.0%, 55.5%, 50.0% for 2016–2018 | Almost certainly a change in how cases were counted for the FBI, not in police work. It throws off any trend that includes those years |
+| Incomplete years | 2025 FBI counts are still being reported; the Post's 2017 has only 45 cases | Incomplete years are marked on the chart and left out of rankings and trend lines |
+| No public detective staffing table | We found no yearly count of DPD homicide detectives | We can't test whether detectives with fewer cases solve more of them |
+| The city's crime category starts late | The standard crime-category column (`nibrs_crime_category`) is filled in only from 2017 on | We find murders by the offense description instead, which covers every year |
 
 ### Problems we solved, and how we cleaned the data
 
@@ -38,7 +38,7 @@
 | **sqlite3** | The local case database built from the city feed |
 | **json**, **pathlib** | Saving raw downloads once and reusing them |
 | **python-dotenv** | Keeping the city API token out of the code |
-| **statsmodels** | The regressions (unemployment factor, What-If lines) |
+| **statsmodels** | The trend lines behind the unemployment, DART, home-price and poverty comparisons |
 | **scikit-learn** | The three models on the Model page |
 | **matplotlib**, **folium** | The trend chart image and the case map |
 | **Streamlit**, **Altair** | This dashboard and its charts |

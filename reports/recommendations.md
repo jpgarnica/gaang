@@ -1,50 +1,50 @@
-Based on the data, here is what we think could lower Dallas's homicide rate if the city tracked this or did this differently. Each idea starts from something we found in the data. None of them is a proven cause. They are the next things worth tracking, funding and testing.
+Based on the data, here is what we think could lower Dallas's homicide rate if the city tracked this or did this differently. Each idea starts from something we found. None is proven to work; each is worth tracking and testing.
 
-## 1. Publish every homicide, with its case status, in one public dataset
-**What we found:** the city's public police incident feed shows only 38–71% of the murders Dallas reported to the FBI each year from 2014 to 2025. The feed does record each case's status (open, cleared by arrest, cleared by exceptional means), but only for the murders it includes, and only as a snapshot of today, not the date each case was cleared.
+## 1. Publish every homicide in one public list
+**What we found:** the city's public crime data shows only about half the murders Dallas reports to the FBI (between 38% and 71%, depending on the year).
 
-**What to track or change:** a homicide-only open dataset with one row per victim, whose yearly total matches what Dallas reports to the FBI, with the date each case was cleared and how.
+**What to do:** publish one homicide list, with a row for every victim, that matches the FBI count and shows when and how each case was solved.
 
-**Why it could help:** the city can't manage what it can't count. Complete open-case counts by beat would let the council and residents see where investigations stall, and fund those areas first.
+**Why it could help:** the city can't fix what it can't count. Full numbers by neighborhood would show where investigations stall, so the city can put resources there first.
 
-## 2. Record the circumstances of every killing (with no names)
-**What we found:** in the Washington Post's 1,567 Dallas cases, victim age, sex and race are "Unknown" on every row, and there is no weapon or victim–offender relationship. With only time and place to go on, none of our three models predicted unsolved cases better than a simple guess (best test accuracy 0.518 vs 0.538 for always guessing "unsolved").
+## 2. Record the basic facts of every killing
+**What we found:** the Post's Dallas cases have no victim age, sex or race, no weapon, and nothing on how the victim knew the killer. With only time and place to go on, none of our models could predict which cases go unsolved.
 
-**What to track or change:** weapon, victim–offender relationship, a domestic-violence flag, motive category and victim age group. The FBI's NIBRS reporting system already defines these fields.
+**What to do:** record the weapon, the relationship between victim and killer, whether it involved domestic violence, the motive and the victim's age group, without names. The FBI already has standard categories for all of these.
 
-**Why it could help:** these are the details that would tell investigators early which cases are at risk of going cold, and tell prevention programs which kinds of killings to focus on.
+**Why it could help:** these details would show early which cases are at risk of going cold, and which kinds of killings prevention programs should focus on.
 
-## 3. Put investigators where unsolved cases pile up
-**What we found:** the share of cases left open is similar across the city (39–46% in every area, 2007–2017), but southeast and south Dallas hold 35% of all open cases. In the city feed, the five beats with the most murders since mid-2014 are 346, 257, 534, 344 and 311.
+## 3. Send detectives where unsolved cases pile up
+**What we found:** every area of the city leaves a similar share of cases open (39–46%). But southeast and south Dallas hold 35% of all open cases, simply because more killings happen there.
 
-**What to track or change:** detective staffing and open cases per detective, by patrol division, published every year. We could not find a public yearly table of either.
+**What to do:** publish how many homicide detectives each part of the city has, and how many open cases each one carries. We couldn't find either number.
 
-**Why it could help:** the problem looks like volume, not neighborhood. Matching investigative capacity to where cases concentrate would mean fewer cases per detective in the busiest areas. This is a hypothesis to test, not a finding: citywide, years with more murders did not have lower clearance (r = 0.07 over 1965–2024), so staffing data is the missing piece.
+**Why it could help:** more detectives where cases pile up would mean fewer cases per detective. This is an idea to test, not a finding, because the staffing numbers aren't public.
 
-## 4. Make the clearance number trustworthy
-**What we found:** in the FBI numbers, clearance jumped to 80% in 2017 and fell to 40% in 2018, the two biggest one-year swings in 60 years. The city's own feed shows no such swing: 50.0%, 55.5% and 50.0% for 2016–2018. That points to a change in how clearances were reported to the FBI, not in policing. The FBI number also mixes arrests with "exceptional" clearances; the Post found 78 Dallas cases closed without an arrest.
+## 4. Make the clearance rate trustworthy
+**What we found:** the FBI numbers say Dallas solved 80% of its murders in 2017, then 40% in 2018. The city's own data shows a steady 50–56% from 2016 to 2018. That points to a change in how cases were counted, not in police work.
 
-**What to track or change:** report arrests and exceptional clearances as separate numbers, and publish a note whenever the counting method changes.
+**What to do:** report cases solved by arrest separately from cases closed without one, and say publicly whenever the counting method changes.
 
-**Why it could help:** if the main performance measure can swing 40 points from bookkeeping, nobody can tell whether a new strategy is working.
+**Why it could help:** if the main score can swing 40 points because of paperwork, no one can tell whether a new strategy is working.
 
-## 5. Treat killings at home as a prevention opportunity
-**What we found:** 24.4% of the murders in the city feed since mid-2014 happened at a residence, either a house or an apartment.
+## 5. Step in earlier on violence at home
+**What we found:** about 1 in 4 murders in the city's data (24.4%) happened at a house or apartment.
 
-**What to track or change:** whether there were earlier family-violence calls to the same address, or between the same people, before the killing.
+**What to do:** check whether police were called to the same address, or about the same people, for family violence before the killing.
 
-**Why it could help:** if earlier calls show up in the records, each one was a chance to step in (a protective order, a referral to a family-violence program) before a killing happened.
+**Why it could help:** each earlier call was a chance to step in, through a protective order or a referral to a family-violence program, before someone was killed.
 
-## 6. Study busy public spaces, starting with transit
-**What we found:** years with more DART riders had fewer murders (r = −0.57, 2002–2024), and the pattern holds with the 2020–2021 pandemic years removed (r = −0.48). This is an association, not a cause: ridership and murders may both follow how active and economically healthy the city is.
+## 6. Study busy public spaces, starting with DART
+**What we found:** years with more DART riders had fewer murders, even with the 2020–2021 pandemic years left out. That doesn't prove riders prevent murders; both may simply follow how busy and healthy the city is.
 
-**What to track or change:** murders by month within a few blocks of each DART station (the city feed has locations), compared with that station's ridership.
+**What to do:** count murders near each DART station, month by month, and compare them with how many people use that station.
 
-**Why it could help:** if busy, well-used public spaces are protective, transit service and lighting around stations are things the city directly controls.
+**Why it could help:** if busy, well-used public spaces are safer, transit service and lighting around stations are things the city controls directly.
 
-## 7. Don't wait on the economy alone
-**What we found:** DFW unemployment was not detectably associated with clearance over 1990–2025 (p = 0.100). Poverty and home prices moved opposite to what most people would expect, most likely because they share long-run trends with murders and clearance rather than driving them.
+## 7. Don't count on the economy alone
+**What we found:** unemployment, poverty and home prices didn't explain how many murders Dallas solved.
 
-**What to track or change:** put effort into the things above (better data, investigative capacity and prevention) instead of expecting economic conditions to fix clearance.
+**What to do:** focus on what the city runs: better data, enough investigators, and prevention.
 
-**Why it could help:** in our data, none of the economic factors we tested explains clearance. The levers that remain are the ones the city runs.
+**Why it could help:** in our data, the economy didn't move the clearance rate. The city's own choices are the levers left.

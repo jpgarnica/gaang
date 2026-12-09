@@ -16,10 +16,10 @@ app_name = "The Dallas Clearance Project"
 paper, ink, muted, rule, red = "#F5F1EA", "#171614", "#6E675F", "#E4DDD2", "#A4161A"
 source_colors = {"FBI": ink, "City feed": red, "City feed (arrest only)": "#D98A80",
                  "Washington Post": "#B07D2B"}
-source_notes = {"FBI": "arrest or exceptional, 1965–2025",
-                "City feed": "arrest or exceptional, 2014–2025",
-                "City feed (arrest only)": "arrest only, 2014–2025",
-                "Washington Post": "arrest only, 2007–2017"}
+source_notes = {"FBI": "all clearances, 1965–2025",
+                "City feed": "all clearances, 2014–2025",
+                "City feed (arrest only)": "arrests only, 2014–2025",
+                "Washington Post": "arrests only, 2007–2017"}
 
 st.set_page_config(page_title=app_name, page_icon="⚖️", layout="wide")
 css = (root / "src" / "style.css").read_text(encoding="utf-8")
@@ -133,7 +133,8 @@ if page == "Series":
 
     # ---- 01 The record: one chart, any measure, any source, any format ----
     section("01", "The record", "Choose what to measure, which sources to compare and how to draw it. "
-            "The FBI and the city feed use the same definition of cleared; the arrest-only lines are stricter.")
+            "The FBI and the city count a case as cleared the same way. The arrests-only lines are stricter: "
+            "they count a case only if someone was arrested.")
     compare = load_csv("series_compare.csv")                # year, source, reported, cleared, not_cleared, ...
     c1, c2 = st.columns([3, 2])
     with c1:
@@ -210,11 +211,11 @@ if page == "Series":
             html(f'<div class="kicker" style="margin:1rem 0 0 0;color:{source_colors[src]}">{src} · '
                  f'{source_notes[src]}</div>')
             st.altair_chart(styled(small, 200), width="stretch")
-    note("<b>How to read it.</b> In line and area views, hollow markers are partial years (the city feed starts June "
-         "2014; the Post's 2017 has 45 cases; the FBI's 2025 is still being reported). In bar view, narrow the years "
-         "to 2007–2025 to compare sources side by side. The city's clearance is each case's status at "
-         "download, so recent years will rise as cases close. The FBI counts a clearance in the year it happens, "
-         "even for an older case, which is one reason its rate can run higher.")
+    note("<b>How to read it.</b> Hollow markers are incomplete years: the city feed starts in June 2014, the Post "
+         "has only 45 cases for 2017, and the FBI's 2025 count is still coming in. In bar view, narrow the years to "
+         "2007–2025 to compare sources side by side. The city shows each case as it stands today, so recent years "
+         "will rise as more cases are solved. The FBI credits a solved case to the year it was solved, even if the "
+         "killing was years earlier, which is one reason its rate can run higher.")
     with st.expander("The numbers behind this chart"):
         field = {"Clearance rate": "clearance_pct", "Murders reported": "reported"}.get(measure, "not_cleared")
         table = data.pivot(index="year", columns="source", values=field).reset_index()
@@ -241,11 +242,11 @@ if page == "Series":
     section("03", "The reporting gap", "What Dallas told the FBI against what its own public feed shows. "
             "Switch the chart above to Murders reported to see it year by year.")
     parts = without_title(load_text("reporting_gap.md")).split("\n## ")   # intro, comparison, register
-    figures([(f'{gap_summary["full_years_pct"]:.1f}%', "Feed vs FBI, 2015–2024", "share of murders present", True),
+    figures([(f'{gap_summary["full_years_pct"]:.1f}%', "City feed vs FBI, 2015–2024", "share of FBI murders in the feed", True),
              (f'{gap_summary["min_pct"]:.0f}–{gap_summary["max_pct"]:.0f}%', "Range by year", "2014–2025", False),
-             (f'{int(gap_summary["quarantined_rows"])}', "Rows quarantined", "impossible service years", False)])
+             (f'{int(gap_summary["quarantined_rows"])}', "Bad rows removed", "dated to an impossible year", False)])
     st.markdown("### " + parts[2])                           # the suspicious-year register
-    with st.expander("Year-by-year comparison, explanations and what we could test"):
+    with st.expander("Year by year, and why the gap might exist"):
         st.markdown(parts[0])
         st.markdown("### " + parts[1])
 
@@ -265,15 +266,15 @@ if page == "Map":
     finding("1", "Southeast and south Dallas", f"{int(se.cases)} of the {int(city.cases):,} cases and "
             f"{se.share_of_all_open:.0f}% of all open cases, with the highest open rate of any area we split out "
             f"({se.open_pct}% vs {city.open_pct}% citywide).")
-    finding("2", "Volume, not rate", f"Every area falls between {rates.min():.0f}% and {rates.max():.0f}% open. "
-            f"The red is thick where homicides are thick. The Forest Lane / Audelia corridor forms a tight second "
+    finding("2", "More killings, not worse odds", f"Every area leaves between {rates.min():.0f}% and {rates.max():.0f}% "
+            f"of its cases open. The red is thickest where the most killings happen. The Forest Lane / Audelia corridor forms a tight second "
             f"cluster ({int(ne.cases)} cases, {ne.open_pct}% open).")
     table = areas.reset_index().rename(columns={"area": "Area", "cases": "Cases", "open_cases": "Open",
                                                 "open_pct": "Open %", "share_of_all_open": "Share of all open %"})
     ruled_table(table, ["Cases", "Open", "Open %", "Share of all open %"])
-    note("Areas are our own latitude/longitude boxes (<code>src/geography.py</code>), not city boundaries. "
-         "No demographic breakdown is possible: the Post's Dallas file lists victim age, sex and race as "
-         "\"Unknown\" on every row.")
+    note("The areas are rough boxes we drew on the map (<code>src/geography.py</code>), not official city "
+         "boundaries. We can't break this down by age, sex or race: the Post's Dallas file lists all three as "
+         "\"Unknown\" on every case.")
 
 # =====================================================================================
 # 03 WHAT-IF: a nighttime curfew, then the recommendations
@@ -356,20 +357,22 @@ if page == "What-If":
 # 04 MODEL
 # =====================================================================================
 if page == "Model":
-    header("Washington Post · 2007–2017", "Can the case details predict which killings go unsolved?",
-           "Three models, trained on 75% of the cases and graded on the 25% they never saw. None beat a simple "
-           "guess, and that is the finding.")
-    section("01", "What the decision tree leaned on")
+    header("Washington Post · 2007–2017", "Can a computer predict which killings go unsolved?",
+           "We built three models that learn from past cases. Each studied three-quarters of the cases, then "
+           "guessed the outcome of the rest. None did better than simply guessing that every case was solved, "
+           "and that is the finding.")
+    section("01", "What the decision tree paid attention to", "The tree had four facts about each case. This is how "
+            "much it relied on each one. Longitude is east–west position; latitude is north–south.")
     imp = load_csv("feature_importances.csv")
     imp["feature"] = imp.feature.map({"lon": "Longitude", "lat": "Latitude", "year": "Year",
                                       "month": "Month"}).fillna(imp.feature)   # readable names for the chart
     bars = alt.Chart(imp).mark_bar(color=ink, height=18).encode(
-        x=alt.X("importance:Q", title="SHARE OF THE TREE'S DECISIONS", axis=alt.Axis(format=".0%")),
+        x=alt.X("importance:Q", title="HOW MUCH THE TREE RELIED ON IT", axis=alt.Axis(format=".0%")),
         y=alt.Y("feature:N", title=None, sort="-x"),
-        tooltip=["feature:N", alt.Tooltip("importance:Q", format=".2f")])
-    values = bars.mark_text(align="left", dx=6, fontSize=11, color=ink).encode(text=alt.Text("importance:Q", format=".2f"))
+        tooltip=["feature:N", alt.Tooltip("importance:Q", format=".0%")])
+    values = bars.mark_text(align="left", dx=6, fontSize=11, color=ink).encode(text=alt.Text("importance:Q", format=".0%"))
     st.altair_chart(styled(bars + values, 200), width="stretch")
-    section("02", "Scores and what they mean")
+    section("02", "How well they did")
     st.markdown(without_title(load_text("model_notes.md")))
 
 # =====================================================================================
@@ -377,8 +380,8 @@ if page == "Model":
 # =====================================================================================
 if page == "Sources":
     header("Method", "Sources, cleaning and what comes next",
-           "Where every number comes from, what was wrong with the public data and how we fixed it, and where "
-           "this work could go from here.")
+           "Where every number comes from, what was wrong with the public data and how we fixed it, and what "
+           "to study next.")
     section("01", "Sources")
     st.markdown(without_title(load_text("data_sources.md")))
     section("02", "Gaps in the data, and how we cleaned it")
@@ -387,7 +390,7 @@ if page == "Sources":
     finding("1", "Residents and reporters", "See whether killings in Dallas get solved, how that has changed since "
             "1965, and where open cases concentrate on the Map page.")
     finding("2", "City council and DPD", "Use the reporting-gap audit and the recommendations as a checklist of "
-            "what to start tracking and publishing, and the What-If page to size the problem.")
+            "what to start tracking and publishing, and the What-If page to test a curfew idea before debating it.")
     finding("3", "Students and researchers", "Every number traces to a script in the public repo. Rerun it, check "
             "our cleaning choices, and pick up a question from the list below.")
     section("04", "Room for further research")

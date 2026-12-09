@@ -1,22 +1,27 @@
 # Model notes — Squad gaang
 
-**Question:** which case attributes predict a Dallas homicide going unsolved?
-**Data:** Washington Post homicide file, Dallas, 2007–2017 (`data/wapo_dallas.csv`, 1,567 cases). **Unsolved** = any WaPo disposition other than "Closed by arrest" (arrest only). Under this rule, the 78 "Closed without arrest" cases count as unsolved, even though the FBI definition would count some of them as cleared.
-**Reproduce:** `python -m src.predict`. 75/25 train/test split with `random_state=42`. Every number below is a **test** score unless it is labeled otherwise.
+**The question:** can the basic facts of a Dallas homicide case tell us whether it will go unsolved?
 
-| model | test accuracy |
+**The data:** 1,567 Dallas homicide cases from the Washington Post, 2007–2017. A case counts as **unsolved** if no one was arrested. That includes 78 cases police closed without an arrest, some of which the FBI would count as cleared.
+
+**The test:** each model studied 75% of the cases, picked at random, then guessed the outcome of the other 25% (392 cases it had never seen). The score is the share of those guesses it got right.
+
+| Method | Guessed right |
 |---|---|
-| logistic regression | 0.518 |
-| decision tree (depth 4) | 0.467 |
-| neural net (MLP 32-16) | 0.500 |
-| baseline: always predict the majority answer | 0.538 |
+| **Simple guess:** call every case "solved" (the more common outcome) | **53.8%** |
+| Logistic regression: gives each fact a weight and adds them up | 51.8% |
+| Neural network: a layered model that looks for its own patterns | 50.0% |
+| Decision tree: a chain of yes-or-no questions | 46.7% |
 
-## Three sentences
+## What we found
 
-1. Location is the feature the tree relied on most (importance 0.57 for longitude, 0.25 for latitude). The logistic model links cases further north and east with a slightly lower probability of remaining unsolved in the 2007–2017 Dallas data, but neither model beats the baseline (test accuracy 0.518 logistic and 0.467 tree vs baseline 0.538). This differs from the national pattern, where weapon and victim-offender relationship dominate. The tree's location splits may reflect neighborhood noise it memorized from the training cases rather than a real geographic pattern.
-2. A later report year is associated with a slightly higher probability of a case remaining unsolved in the 2007–2017 Dallas data (logistic coefficient +0.052; test accuracy 0.518 vs baseline 0.538). This is consistent with recent cases having had less time to reach an arrest before the Post collected its data (2017 has only 45 cases) rather than with a change in how Dallas detectives work cases.
-3. In this file, when and where a killing happened does not predict whether it ends in an arrest. All three models score below the baseline on held-out cases (logistic 0.518, tree 0.467, neural net 0.500 vs baseline 0.538), and the neural net's 0.671 on its own training cases is memorization, not skill. This neither confirms nor contradicts the national pattern: the Post's Dallas rows carry no weapon, no victim-offender relationship, and no victim age, sex or race, and our model cannot find what it was not given.
+1. **No model beat the simple guess.** Calling every case "solved" was right 53.8% of the time, and all three models did worse. The neural network got 67.1% right on the cases it studied, but only 50.0% on new ones: it memorized its practice cases instead of learning a real pattern.
+2. **The tree leaned mostly on location, but the pattern didn't hold up.** About 82% of the tree's decisions came down to where the killing happened. Since the tree had the lowest score of all, those splits most likely reflect quirks in the cases it studied, not a real pattern on the map. The logistic model found cases farther north and east slightly less likely to go unsolved, but the effect was too weak to improve its guesses.
+3. **Newer cases were a little more likely to be unsolved.** The likely reason is time: recent cases had less time to reach an arrest before the Post collected its data (2017 has only 45 cases). It doesn't suggest detectives changed how they work.
+4. **This doesn't mean the facts of a case don't matter.** Nationally, the weapon and how the victim knew the killer are the strongest clues. The Post's Dallas file has neither, so our models never saw them. A model can't find what it isn't given.
 
-## What the model was not given
+## What the models didn't have
 
-The handout's feature table uses victim age, sex and race. In the Post's Dallas file, all three read "Unknown" on all 1,567 rows; the original download has them that way, so `get_data.py` did not cause it. Dropping rows with unknown age, as the handout does, would have dropped every case. So no rows were lost, but three features were lost entirely. The model had four features: year, month, latitude, longitude.
+The Post's Dallas file lists victim age, sex and race as "Unknown" on all 1,567 cases. That's how the original download came, not something our code did. Dropping cases with unknown details would have dropped every case, so we left those fields out instead. Each model had four facts per case: the year, the month, and the location (latitude and longitude).
+
+*To rerun:* `python -m src.predict` (75/25 split with `random_state=42`).

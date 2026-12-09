@@ -55,24 +55,24 @@ compare = pd.read_csv("reports/series_compare.csv")   # from compare.py: the cit
 city_pct = compare[compare.source == "City feed"].set_index("year").clearance_pct
 register = [   # year, what is suspicious, the evidence (computed), status
     (2017, "Clearance jumps in one year", f"{pct[2016]}% in 2016 → {pct[2017]}% in 2017",
-     f"Likely a reporting change. The city feed's own status field shows {city_pct[2016]}%, "
-     f"{city_pct[2017]}% and {city_pct[2018]}% for 2016–2018: no spike."),
+     f"Likely a change in how cases were counted. The city's own data shows {city_pct[2016]}%, "
+     f"{city_pct[2017]}% and {city_pct[2018]}% for 2016–2018: no jump."),
     (2018, "Clearance falls the next year", f"{pct[2017]}% in 2017 → {pct[2018]}% in 2018",
-     f"Read with 2017. The biggest one-year move in the series; the city feed shows "
+     f"Goes with 2017: the biggest one-year change in 60 years. The city's data shows "
      f"{city_pct[2018]}% for 2018, no matching drop."),
-    (2007, "Start of a multi-year slide", f"{pct[2006]}% in 2006 → {pct[2007]}% in 2007",
-     "Open. Coincides with the 2007–2011 decline; not tested."),
-    (1974, "One-year dip and rebound", f"{pct[1973]}% → {pct[1974]}% → {pct[1975]}% (1973–75)",
-     "Open. Too early for any source we have to check."),
+    (2007, "Start of a long decline", f"{pct[2006]}% in 2006 → {pct[2007]}% in 2007",
+     "Unexplained. The start of a slide that lasted until 2011; we didn't test why."),
+    (1974, "Drops for one year, then recovers", f"{pct[1973]}% → {pct[1974]}% → {pct[1975]}% (1973–75)",
+     "Unexplained. Too early for any of our other sources to check."),
     (2025, "Partial year", f"{int(s.reported[2025])} murders reported so far",
-     "Expected. Still being reported; excluded from rankings and fits."),
+     "Expected. Still being reported, so we leave it out of rankings and trend lines."),
 ]
 
 # --- Step 5: write the audit as markdown ---
 lines = ["# Reporting-Gap Audit", "",
          "Three sources count Dallas homicides differently. This audit compares what Dallas reported to the "
-         "FBI with what the city's own public incident feed shows, year by year, and keeps a register of "
-         "years in the FBI series that need explaining.", "",
+         "FBI with what the city's own public incident feed shows, year by year, and lists the years in the FBI "
+         "numbers that need explaining.", "",
          "Sources: FBI UCR via Murder Accountability Project (`reports/dallas_series.csv`); City of Dallas "
          f"Open Data, Police Incidents (`qv6i-rri7`), {int(total_rows):,} murder rows, newest incident "
          f"{fetched}. Murder filter: `offincident like '%MURDER%' OR offincident = 'HOMICIDE'`.", "",
@@ -85,20 +85,20 @@ for row in gap.itertuples():
                  f"{row.missing_from_feed} |")
 lines += ["", f"Over the full years 2015–2024, the feed holds **{summary.value[4]}%** of the murders "
           f"reported to the FBI (range {gap.city_pct_of_fbi.min()}–{gap.city_pct_of_fbi.max()}% across "
-          f"2014–2025). Rows quarantined for an impossible service year: {quarantined}.", "",
-          "**Candidate explanations.** (1) Privacy filtering before publication. (2) Homicides first "
-          "coded as another offense (aggravated assault, death investigation) and reclassified after the "
-          "public export. (3) One incident row covering several victims. (4) The feed is a research copy, "
-          "not the system of record; the portal names the DPD Crime Analytics Dashboard as authoritative.",
+          f"2014–2025). Rows removed for an impossible year: {quarantined}.", "",
+          "**Possible reasons.** (1) Some cases are held back for privacy. (2) Some killings are first "
+          "logged as another crime, like an assault, and updated to murder after the public copy is made. "
+          "(3) One row can cover several victims. (4) The feed is a public copy, not the police's official "
+          "record; the city points to its DPD Crime Analytics Dashboard for official numbers.",
           "",
-          f"**What we could test:** explanation 3 in part. The feed has {multi_rows} "
-          "`CAPITAL MURDER OF MULTIPLE PERSONS` rows; even at three victims each, that adds at most "
-          f"{2 * multi_rows} uncounted victims against {int(gap.missing_from_feed.sum()):,} murders missing "
-          "from the feed in 2014–2025, so it cannot close the gap. **What we could not test:** "
-          "explanations 1, 2 and 4, which need the city's internal records. We did not scale or adjust "
-          "the feed to match.", "",
-          "## Suspicious-year register (FBI series)", "",
-          "| Year | Flag | Evidence | Status |", "|---|---|---|---|"]
+          f"**What we could check:** reason 3, partly. The feed has {multi_rows} rows for killings with "
+          "several victims. Even at three victims each, that adds at most "
+          f"{2 * multi_rows} uncounted victims, against {int(gap.missing_from_feed.sum()):,} murders missing "
+          "from the feed in 2014–2025, so it can't explain the gap. **What we couldn't check:** "
+          "reasons 1, 2 and 4, which need the city's internal records. We did not scale up or adjust "
+          "the feed's numbers to match.", "",
+          "## Years in the FBI numbers that need explaining", "",
+          "| Year | What happened | The numbers | What we think |", "|---|---|---|---|"]
 for year, flag, evidence, status in register:
     lines.append(f"| {year} | {flag} | {evidence} | {status} |")
 with open("reports/reporting_gap.md", "w", encoding="utf-8") as f:
