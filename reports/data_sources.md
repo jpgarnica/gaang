@@ -4,13 +4,13 @@ Every number in this dashboard traces to a script in `src/` and a public source.
 
 | Page | Source | What it contains | Script |
 |---|---|---|---|
-| Series, What-If | Murder Accountability Project (MAP), UCR homicide and clearance data (`UCR65_25.csv`) | Murders reported and cleared each year by the Dallas Police Department (FBI agency code `TXDPD00`), 1965–2025 | `get_data.py`, `series.py` |
+| Series | Murder Accountability Project (MAP), UCR homicide and clearance data (`UCR65_25.csv`) | Murders reported and cleared each year by the Dallas Police Department (FBI agency code `TXDPD00`), 1965–2025 | `get_data.py`, `series.py` |
 | Map, Model | The Washington Post, Unsolved Homicide Database | 1,567 Dallas homicide cases, 2007–2017, with location and outcome; victim names removed on download | `get_data.py` |
-| What-If | Federal Transit Administration, National Transit Database, Complete Monthly Ridership (`8bui-9xvu`) | DART riders per year, 2002–2025 (NTD agency `60056`) | `whatif_data.py` |
-| What-If | FRED, All-Transactions House Price Index, Dallas–Plano–Irving (`ATNHPIUS19124Q`) | Home price index, 1976–2025 (first quarter of 1995 = 100; not adjusted for inflation) | `whatif_data.py` |
-| What-If | FRED / US Census Bureau, poverty estimates for Dallas County (`PPAATX48113A156NCEN`) | Share of people in poverty, 1989–2024 | `whatif_data.py` |
-| Series, What-If | City of Dallas OpenData, Police Incidents (`qv6i-rri7`) | Murder incidents from June 2014 to now, with beat, premise and location | `fetch_city.py`, `compare.py`, `reporting_gap.py` |
-| What-If | FRED, unemployment rate, Dallas–Fort Worth–Arlington (`LAUMT481910000000003A`) | Annual unemployment, 1990–2025, for the factor analysis | `factor.py` |
+| What-If (cited in recommendations) | Federal Transit Administration, National Transit Database, Complete Monthly Ridership (`8bui-9xvu`) | DART riders per year, 2002–2025 (NTD agency `60056`) | `whatif_data.py` |
+| What-If (cited in recommendations) | FRED, All-Transactions House Price Index, Dallas–Plano–Irving (`ATNHPIUS19124Q`) | Home price index, 1976–2025 (first quarter of 1995 = 100; not adjusted for inflation) | `whatif_data.py` |
+| What-If (cited in recommendations) | FRED / US Census Bureau, poverty estimates for Dallas County (`PPAATX48113A156NCEN`) | Share of people in poverty, 1989–2024 | `whatif_data.py` |
+| Series, What-If | City of Dallas OpenData, Police Incidents (`qv6i-rri7`) | Murder incidents from June 2014 to now, with case status, time of day, beat, premise and location (the curfew What-If uses the time of day) | `fetch_city.py`, `compare.py`, `reporting_gap.py`, `curfew_data.py` |
+| What-If (cited in recommendations) | FRED, unemployment rate, Dallas–Fort Worth–Arlington (`LAUMT481910000000003A`) | Annual unemployment, 1990–2025, for the factor analysis | `factor.py` |
 
 **Murder Accountability Project.** A nonprofit founded by investigative reporter Thomas Hargrove. It republishes the FBI's Uniform Crime Report homicide counts for every US police agency and adds records it obtained through public-records (FOIA) requests. Cite as: Murder Accountability Project, UCR homicide and clearance data (UCR65_25), murderdata.org.
 
@@ -24,7 +24,7 @@ Every number in this dashboard traces to a script in `src/` and a public source.
 
 ### Two definitions of "cleared"
 
-- **FBI and the city feed (Series and What-If pages):** a case is cleared by an arrest, or by "exceptional means" (for example, the suspect died or prosecutors declined to charge).
+- **FBI and the city feed (Series page):** a case is cleared by an arrest, or by "exceptional means" (for example, the suspect died or prosecutors declined to charge).
 - **Washington Post (Map and Model pages, and the Post line on Series):** a case counts as solved only if it was closed by an arrest.
 
 All analysis is aggregate. No victim names appear in any output.

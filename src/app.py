@@ -276,80 +276,73 @@ if page == "Map":
          "\"Unknown\" on every row.")
 
 # =====================================================================================
-# 03 WHAT-IF: the dial, outside factors, the pre-registered factor, the recommendations
+# 03 WHAT-IF: a nighttime curfew, then the recommendations
 # =====================================================================================
 if page == "What-If":
-    header("Scenarios", "What if…", "Set Dallas's clearance rate yourself, test what moves with murders, and read "
-           "what we think the city could track or do differently to lower the homicide rate.")
+    header("Scenarios", "What if Dallas had a nighttime curfew?",
+           "Pick the hours and the nights. The page counts how many Dallas murders happened inside that window, "
+           "then lets you set how many of them a curfew might prevent.")
 
-    section("01", "What if Dallas had held a different clearance rate?")
-    base = st.slider("Counterfactual clearance %", 30, 90, 62)
-    cf = series.copy()                                     # a copy, so the real series is never changed
-    cf["cf_cleared"] = cf.reported * base / 100            # cases each year would have cleared at this rate
-    extra = (cf.cf_cleared - cf.cleared).clip(lower=0)     # shortfall per year; years above the rate count 0
-    figures([(f"{int(extra.sum()):,}", f"Additional cases cleared, {lo}–{hi}",
-              f"if every year had cleared at least {base}%", True)])
-    note("<b>A model, not a promise.</b> It treats the clearance rate as a dial and assumes nothing else changes. "
-         "It describes outcomes, not effort: it does not say anyone tried less hard. FBI definition of cleared; "
-         "2025 is a partial year.")
+    section("01", "Set the curfew", "City of Dallas police incident feed, 2015–2025 (full years), by the hour "
+            "each killing began.")
+    by_hour = load_csv("murders_by_hour.csv")             # year, night, hour, murders (from curfew_data.py)
+    unknown = int(load_csv("curfew_notes.csv").value[0])  # murders with no usable time, left out
+    nights_all = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    hours = list(range(24))
 
-    section("02", "What moves with Dallas murders?", "Three outside datasets, each lined up with Dallas murders "
-            "and clearance year by year: DART ridership, home prices and poverty.")
-    factors = load_csv("whatif_factors.csv")
-    fits = load_csv("whatif_fits.csv")
-    caveats = {
-        "dart_riders_m": "More DART riders went with fewer murders, and the pattern holds without the 2020–2021 "
-                         "pandemic years. Both may follow how active the city is; it does not show that transit "
-                         "prevents killings.",
-        "home_price_index": "Home prices rose almost every year while clearance fell, so any two trending series "
-                            "will look linked. The index is not adjusted for inflation. Treat this as a warning "
-                            "about trends, not a finding.",
-        "poverty_pct": "Dallas County poverty, not city poverty, and one number for 2.6 million people. Higher "
-                       "poverty went with fewer murders here, the opposite of most expectations, which points to "
-                       "shared trends rather than cause.",
-    }
+
+    def clock(h: int) -> str:
+        return f"{12 if h % 12 == 0 else h % 12} {'am' if h < 12 else 'pm'}"   # 0 -> "12 am", 23 -> "11 pm"
+
+
     c1, c2 = st.columns(2)
     with c1:
-        factor_label = st.selectbox("Outside factor", fits.factor_label.unique())
+        start = st.selectbox("Curfew starts", hours, index=23, format_func=clock)
     with c2:
-        outcome_label = st.segmented_control("Compare it with", list(fits.outcome_label.unique()),
-                                             default=fits.outcome_label.iloc[0]) or fits.outcome_label.iloc[0]
-    fit = fits[(fits.factor_label == factor_label) & (fits.outcome_label == outcome_label)].iloc[0]
-    factor, outcome = fit.factor, fit.outcome
-    pts = factors[factors.year < 2025].dropna(subset=[factor, outcome])
-    value = st.slider(f"Set {factor_label}", float(fit.factor_min), float(fit.factor_max), float(pts[factor].iloc[-1]))
-    fitted = fit.intercept + fit.slope * value             # read the value off the fitted line
-    unit = "%" if outcome == "clearance_pct" else ""
-    figures([(f"{fitted:.0f}{unit}", f"Fitted {outcome_label.lower()}", f"at {factor_label} = {value:,.1f}", True),
-             (f"{fit.r:+.2f}", "Correlation r", f"{fit.r_without_2020_2021:+.2f} without 2020–2021", False),
-             (f"{fit.p:.3f}", "p-value", f"R² {fit.r2:.2f} · n = {int(fit.n)} years ({int(fit.first_year)}–"
-              f"{int(fit.last_year)})", False)])
-    line_df = pd.DataFrame({factor: [fit.factor_min, fit.factor_max]})
-    line_df[outcome] = fit.intercept + fit.slope * line_df[factor]
-    dots = alt.Chart(pts).mark_circle(size=90, opacity=0.95, stroke=ink, strokeWidth=0.6).encode(
-        x=alt.X(f"{factor}:Q", title=factor_label.upper(), scale=alt.Scale(zero=False)),
-        y=alt.Y(f"{outcome}:Q", title=outcome_label.upper(), scale=alt.Scale(zero=outcome == "clearance_pct")),
-        color=alt.Color("year:Q", scale=alt.Scale(range=["#EADFCB", ink]), legend=alt.Legend(format="d", title=None)),
-        tooltip=[alt.Tooltip("year:Q", format="d"), f"{factor}:Q", f"{outcome}:Q"])
-    labels = alt.Chart(pts[pts.year.isin([pts.year.min(), 2020, pts.year.max()])]).mark_text(
-        dx=9, align="left", fontSize=10, color=muted).encode(x=f"{factor}:Q", y=f"{outcome}:Q",
-                                                            text=alt.Text("year:Q", format="d"))
-    fit_line = alt.Chart(line_df).mark_line(color=red, strokeDash=[5, 4], strokeWidth=1.5).encode(
-        x=f"{factor}:Q", y=f"{outcome}:Q")
-    marker = alt.Chart(pd.DataFrame({factor: [value], outcome: [fitted]})).mark_point(
-        shape="diamond", size=240, filled=True, color=red).encode(x=f"{factor}:Q", y=f"{outcome}:Q")
-    st.altair_chart(styled(dots + labels + fit_line + marker, 400), width="stretch")
-    note(f"<b>Read with care.</b> {caveats[factor]} Each dot is one year (darker = later); the dashed line is a "
-         "straight-line fit and the diamond is your slider value. 2025 is left out as a partial year.")
+        end = st.selectbox("Curfew ends", hours, index=6, format_func=clock)
+    nights = st.pills("Nights it applies", nights_all, selection_mode="multi", default=nights_all,
+                      format_func=lambda d: f"{d} night")
+    prevent = st.slider("Share of curfew-hour murders a curfew might prevent (%)", 0, 100, 10)
 
-    section("03", "The factor we pre-registered", "Week 12: our squad locked one hypothesis before seeing the data.")
-    writeup = load_text("factor_writeup.md")
-    verdict = writeup.split("## Verdict")[1].split("\n## ")[0].strip()   # the verdict paragraph, as written
-    html(f'<div class="pull" style="font-size:1.25rem">{verdict}</div>')
-    with st.expander("Read the full factor writeup"):
-        st.markdown(without_title(writeup))
+    # the hours inside the curfew; an overnight curfew wraps past midnight (11 pm-6 am = 23, 0, 1 ... 5)
+    if start == end:
+        window = []                                        # no curfew at all
+    elif start < end:
+        window = list(range(start, end))
+    else:
+        window = list(range(start, 24)) + list(range(0, end))
 
-    section("04", "What could lower the homicide rate", "If Dallas tracked this, or did this differently.")
+    years = by_hour.year.nunique()                         # 11 full years
+    total = by_hour.murders.sum()                          # every murder with a known time
+    inside = by_hour[by_hour.hour.isin(window) & by_hour.night.isin(nights)].murders.sum()
+    per_year = inside / years
+    prevented = per_year * prevent / 100
+
+    if not window or not nights:
+        note("Pick a start time different from the end time, and at least one night.")
+    figures([(f"{inside:,}", f"Murders in curfew hours, 2015–2025", f"{clock(start)} to {clock(end)}", True),
+             (f"{100 * inside / total:.1f}%", "Share of all murders", f"of {total:,} with a known time", False),
+             (f"{per_year:.1f}", "Per year, on average", f"over {years} years", False),
+             (f"{prevented:.1f}", "Murders prevented per year", f"if a curfew stopped {prevent}% of them", True)])
+
+    # one bar per hour of the day, curfew hours in red
+    chart_data = by_hour[by_hour.night.isin(nights)].groupby("hour", as_index=False).murders.sum()
+    chart_data["label"] = chart_data.hour.map(clock)
+    chart_data["in curfew"] = chart_data.hour.isin(window)
+    bars = alt.Chart(chart_data).mark_bar(width={"band": 0.8}).encode(
+        x=alt.X("label:N", title=None, sort=[clock(h) for h in hours], axis=alt.Axis(labelAngle=-45)),
+        y=alt.Y("murders:Q", title="MURDERS, 2015–2025"),
+        color=alt.condition("datum['in curfew']", alt.value(red), alt.value("#CFC6B8")),
+        tooltip=[alt.Tooltip("label:N", title="hour"), "murders:Q"])
+    st.altair_chart(styled(bars, 340), width="stretch")
+    note("<b>A model, not a promise.</b> The prevention slider is an assumption, not a measured effect. It treats "
+         "every curfew-hour murder as equally preventable and assumes nothing else changes; in reality some violence "
+         "would move to other hours or indoors. The curfew applies to everyone, since the city data has no ages. "
+         f"Counts come from the city's public feed, which holds about half the murders Dallas reports to the FBI, so "
+         f"true numbers are higher. Times are when the offense began; {unknown} murders recorded at exactly "
+         "12:00 am (an unknown time) are left out. A 2 am killing counts toward the night before.")
+
+    section("02", "What could lower the homicide rate", "If Dallas tracked this, or did this differently.")
     intro, *recs = load_text("recommendations.md").split("\n## ")
     note(intro.strip())
     for i, rec in enumerate(recs):
@@ -403,5 +396,6 @@ if page == "Sources":
     st.code("python -m src.get_data && python -m src.series && python -m src.charts\n"
             "python -m src.casemap && python -m src.fetch_city && python -m src.factor && python -m src.predict\n"
             "python -m src.highlights && python -m src.whatif_data && python -m src.compare\n"
+            "python -m src.curfew_data\n"
             "python -m src.reporting_gap && python -m src.geography\n"
             "streamlit run src/app.py", language="bash")

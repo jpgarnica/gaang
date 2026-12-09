@@ -42,6 +42,7 @@ python -m src.predict         # reports/feature_importances.csv
 python -m src.highlights      # murders_by_year, clearance_extremes, headline_numbers
 python -m src.whatif_data     # DART, home prices, poverty -> whatif_factors, whatif_fits
 python -m src.compare         # FBI vs city feed vs Post, by year -> reports/series_compare.csv
+python -m src.curfew_data     # city-feed murders by year, night and hour -> reports/murders_by_hour.csv
 python -m src.reporting_gap   # reports/reporting_gap.md (+ .csv, summary, top_beats)
 python -m src.geography       # reports/map_areas.csv
 streamlit run src/app.py      # http://localhost:8501
@@ -56,10 +57,10 @@ The dashboard reads only committed files in `reports/`, so it also runs on a fre
 - Washington Post Unsolved Homicide Database, Dallas subset, 2007–2017 (1,567 cases), github.com/washingtonpost/data-homicides, accessed 2026-11-11, CC BY-NC-SA 4.0.
 - City of Dallas Open Data, Police Incidents (`qv6i-rri7`), murders June 2014–present, fetched 2026-11-17 with filter `offincident like '%MURDER%' OR offincident = 'HOMICIDE'`.
 - Factor (week 12): FRED, unemployment rate, Dallas–Fort Worth–Arlington MSA, annual (`LAUMT481910000000003A`), accessed 2026-11-17.
-- What-If page: FTA National Transit Database, Complete Monthly Ridership (`8bui-9xvu`, DART = NTD id 60056); FRED house price index for Dallas–Plano–Irving (`ATNHPIUS19124Q`); FRED/Census poverty estimate for Dallas County (`PPAATX48113A156NCEN`). All accessed 2026-12-08.
+- Outside factors cited in the recommendations: FTA National Transit Database, Complete Monthly Ridership (`8bui-9xvu`, DART = NTD id 60056); FRED house price index for Dallas–Plano–Irving (`ATNHPIUS19124Q`); FRED/Census poverty estimate for Dallas County (`PPAATX48113A156NCEN`). All accessed 2026-12-08.
 
 ### Definitions
-- **FBI "cleared":** arrest OR exceptional clearance. Used for the FBI line on Series, the What-If page and `dallas_series.csv`. The city feed's status field (Clear by Arrest, Clear by Exceptional Arrest) gives the same definition for 2014–2025.
+- **FBI "cleared":** arrest OR exceptional clearance. Used for the FBI line on Series and in `dallas_series.csv`. The city feed's status field (Clear by Arrest, Clear by Exceptional Arrest) gives the same definition for 2014–2025.
 - **WaPo "closed by arrest":** arrest only. Used on the Map and Model pages and for the Post line on Series.
 - The two are not interchangeable. Where both appear, the axis label or caption says which.
 
