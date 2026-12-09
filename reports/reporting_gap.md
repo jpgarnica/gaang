@@ -31,7 +31,7 @@ Over the full years 2015–2024, the feed holds **51.5%** of the murders reporte
 
 | Year | What happened | The numbers | What we think |
 |---|---|---|---|
-| 2017 | Clearance jumps in one year | 49.7% in 2016 → 79.6% in 2017 | Likely a change in how cases were counted. The city's own data shows 50.0%, 55.5% and 50.0% for 2016–2018: no jump. |
+| 2017 | Clearance jumps in one year | 49.7% in 2016 → 79.6% in 2017 | Unexplained. The FBI counts a solved case in the year it is solved, so this could be a reporting change or many older cases closed in 2017. The city's data shows 50.0%, 55.5% and 50.0% for 2016–2018, but starts in 2014 and can't show older cases. |
 | 2018 | Clearance falls the next year | 79.6% in 2017 → 39.9% in 2018 | Goes with 2017: the biggest one-year change in 60 years. The city's data shows 50.0% for 2018, no matching drop. |
 | 2007 | Start of a long decline | 80.7% in 2006 → 58.0% in 2007 | Unexplained. The start of a slide that lasted until 2011; we didn't test why. |
 | 1974 | Drops for one year, then recovers | 90.4% → 68.9% → 89.0% (1973–75) | Unexplained. Too early for any of our other sources to check. |

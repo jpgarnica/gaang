@@ -22,11 +22,11 @@ Based on the data, here is what we think could lower Dallas's homicide rate if t
 **Why it could help:** more detectives where cases pile up would mean fewer cases per detective. This is an idea to test, not a finding, because the staffing numbers aren't public.
 
 ## 4. Make the clearance rate trustworthy
-**What we found:** the FBI numbers say Dallas solved 80% of its murders in 2017, then 40% in 2018. The city's own data shows a steady 50–56% from 2016 to 2018. That points to a change in how cases were counted, not in police work.
+**What we found:** the FBI numbers say Dallas solved 80% of its murders in 2017, then 40% in 2018. The city's own data shows a steady 50–56% from 2016 to 2018. The FBI credits a solved case to the year it was solved, even if the killing happened years earlier, so the jump could be a change in reporting or a burst of older cases closed in 2017. The public data can't tell which.
 
-**What to do:** report cases solved by arrest separately from cases closed without one, and say publicly whenever the counting method changes.
+**What to do:** report cases solved by arrest separately from cases closed without one, show how many of each year's solved cases came from earlier years, and say publicly whenever the counting method changes.
 
-**Why it could help:** if the main score can swing 40 points because of paperwork, no one can tell whether a new strategy is working.
+**Why it could help:** if the main score can swing 40 points without anyone being able to say why, no one can tell whether a new strategy is working.
 
 ## 5. Step in earlier on violence at home
 **What we found:** about 1 in 4 murders in the city's data (24.4%) happened at a house or apartment.

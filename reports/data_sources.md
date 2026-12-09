@@ -24,7 +24,7 @@ Every number in this dashboard traces to a script in `src/` and a public source.
 
 ### Two definitions of "cleared"
 
-- **FBI and the city feed (Series page):** a case is cleared by an arrest, or by "exceptional means" (for example, the suspect died or prosecutors declined to charge).
+- **FBI and the city feed (Series page):** a case is cleared by an arrest, or by "exceptional means" (for example, the suspect died or prosecutors declined to charge). The FBI counts each clearance in the year it happens, even when the killing was in an earlier year ([FBI, *Offenses Cleared*](https://ucr.fbi.gov/crime-in-the-u.s/2016/crime-in-the-u.s.-2016/topic-pages/clearances.pdf)).
 - **Washington Post (Map and Model pages, and the Post line on Series):** a case counts as solved only if it was closed by an arrest.
 
 All analysis is aggregate. No victim names appear in any output.

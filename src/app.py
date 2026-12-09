@@ -215,7 +215,8 @@ if page == "Series":
          "has only 45 cases for 2017, and the FBI's 2025 count is still coming in. In bar view, narrow the years to "
          "2007–2025 to compare sources side by side. The city shows each case as it stands today, so recent years "
          "will rise as more cases are solved. The FBI credits a solved case to the year it was solved, even if the "
-         "killing was years earlier, which is one reason its rate can run higher.")
+         "killing was years earlier, so its past years don't change later. That is one reason its rate can run "
+         "higher, and why a burst of old cases closed in one year can make that year spike.")
     with st.expander("The numbers behind this chart"):
         field = {"Clearance rate": "clearance_pct", "Murders reported": "reported"}.get(measure, "not_cleared")
         table = data.pivot(index="year", columns="source", values=field).reset_index()

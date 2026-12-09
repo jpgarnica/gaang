@@ -55,8 +55,9 @@ compare = pd.read_csv("reports/series_compare.csv")   # from compare.py: the cit
 city_pct = compare[compare.source == "City feed"].set_index("year").clearance_pct
 register = [   # year, what is suspicious, the evidence (computed), status
     (2017, "Clearance jumps in one year", f"{pct[2016]}% in 2016 → {pct[2017]}% in 2017",
-     f"Likely a change in how cases were counted. The city's own data shows {city_pct[2016]}%, "
-     f"{city_pct[2017]}% and {city_pct[2018]}% for 2016–2018: no jump."),
+     f"Unexplained. The FBI counts a solved case in the year it is solved, so this could be a reporting "
+     f"change or many older cases closed in 2017. The city's data shows {city_pct[2016]}%, "
+     f"{city_pct[2017]}% and {city_pct[2018]}% for 2016–2018, but starts in 2014 and can't show older cases."),
     (2018, "Clearance falls the next year", f"{pct[2017]}% in 2017 → {pct[2018]}% in 2018",
      f"Goes with 2017: the biggest one-year change in 60 years. The city's data shows "
      f"{city_pct[2018]}% for 2018, no matching drop."),
