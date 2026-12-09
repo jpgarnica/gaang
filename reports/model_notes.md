@@ -20,7 +20,3 @@
 ## What the model was not given
 
 The handout's feature table uses victim age, sex and race. In the Post's Dallas file, all three read "Unknown" on all 1,567 rows; the original download has them that way, so `get_data.py` did not cause it. Dropping rows with unknown age, as the handout does, would have dropped every case. So no rows were lost, but three features were lost entirely. The model had four features: year, month, latitude, longitude.
-
-## Cross-examination
-
-The two strongest attacks received in cross-examination were: **[TO FILL IN after class: attack 1]** and **[TO FILL IN after class: attack 2]**. Our responses: **[TO FILL IN after class]**.
