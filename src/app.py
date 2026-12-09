@@ -240,16 +240,43 @@ if page == "Series":
             ruled_table(rows, ["Reported", "Cleared", "Cleared %"], highlight_first=True)
 
     # ---- 03 The reporting gap ----
-    section("03", "The reporting gap", "What Dallas told the FBI against what its own public feed shows. "
-            "Switch the chart above to Murders reported to see it year by year.")
+    section("03", "The reporting gap", "Dallas reports its murder count to the FBI every year. The city also "
+            "posts its police records online for anyone to use (the \"City feed\" in the chart above). Both should "
+            "list the same murders. They don't: the public records are missing about half of them.")
     parts = without_title(load_text("reporting_gap.md")).split("\n## ")   # intro, comparison, register
-    figures([(f'{gap_summary["full_years_pct"]:.1f}%', "City feed vs FBI, 2015–2024", "share of FBI murders in the feed", True),
-             (f'{gap_summary["min_pct"]:.0f}–{gap_summary["max_pct"]:.0f}%', "Range by year", "2014–2025", False),
-             (f'{int(gap_summary["quarantined_rows"])}', "Bad rows removed", "dated to an impossible year", False)])
-    st.markdown("### " + parts[2])                           # the suspicious-year register
-    with st.expander("Year by year, and why the gap might exist"):
-        st.markdown(parts[0])
-        st.markdown("### " + parts[1])
+    figures([(f'{gap_summary["full_years_pct"]:.1f}%', "Share in the public records",
+              "of the murders Dallas reported to the FBI, 2015–2024", True),
+             (f'{int(gap_summary["full_years_missing"]):,}', "Murders missing",
+              "reported to the FBI but not in the public records, 2015–2024", True),
+             (f'{gap_summary["min_pct"]:.0f}–{gap_summary["max_pct"]:.0f}%', "Worst and best year",
+              "the share changes a lot from year to year", False)])
+
+    # one pair of bars per year: gray = what Dallas reported to the FBI, red = what the public records show
+    gap = load_csv("reporting_gap.csv")                      # year, fbi_reported, city_feed, missing_from_feed
+    bars = gap.melt(id_vars=["year", "missing_from_feed"], value_vars=["fbi_reported", "city_feed"],
+                    var_name="count", value_name="murders")
+    bars["count"] = bars["count"].map({"fbi_reported": "Reported to the FBI", "city_feed": "In the public records"})
+    gap_chart = alt.Chart(bars).mark_bar(width={"band": 0.7}).encode(
+        x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("murders:Q", title="MURDERS", stack=None),   # bars overlap: red sits in front of gray
+        color=alt.Color("count:N", scale=alt.Scale(domain=["Reported to the FBI", "In the public records"],
+                                                   range=["#CFC6B8", red]), legend=alt.Legend()),
+        order=alt.Order("count:N", sort="descending"),
+        tooltip=[alt.Tooltip("year:O"), "count:N", "murders:Q",
+                 alt.Tooltip("missing_from_feed:Q", title="missing")])
+    st.altair_chart(styled(gap_chart, 300), width="stretch")
+    note("<b>How to read it.</b> The gray bar is every murder Dallas reported to the FBI that year. The red bar is "
+         "how many of them show up in the city's public records. The gray above the red is murders the public can't "
+         "see. Anyone counting murders from the public records, such as a reporter or a neighborhood group, sees "
+         "about half of them. 2014 is a partial year (the public records start in June), and the FBI's 2025 count is "
+         "still coming in.")
+    with st.expander("Why might the public records be missing murders?"):
+        st.markdown("**Possible reasons.**" + parts[1].split("**Possible reasons.**")[1])
+
+    # ---- 04 The FBI years that need explaining ----
+    section("04", "Years in the FBI numbers that need explaining", "Years where Dallas's FBI clearance rate jumps or "
+            "drops in a way the record alone can't explain. Keep them in mind when reading the clearance chart in section 01.")
+    st.markdown(parts[2].split("\n", 1)[1])                  # the register table, without its heading
 
 # =====================================================================================
 # 02 MAP

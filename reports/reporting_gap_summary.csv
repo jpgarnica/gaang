@@ -4,4 +4,5 @@ quarantined_rows,0.0
 min_pct,37.9
 max_pct,71.3
 full_years_pct,51.5
+full_years_missing,925.0
 residence_pct,24.4

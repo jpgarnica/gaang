@@ -43,6 +43,7 @@ summary = pd.DataFrame([                            # key, value: the numbers ot
     {"key": "min_pct", "value": gap.city_pct_of_fbi.min()},
     {"key": "max_pct", "value": gap.city_pct_of_fbi.max()},
     {"key": "full_years_pct", "value": round(100 * full.city_feed.sum() / full.fbi_reported.sum(), 1)},
+    {"key": "full_years_missing", "value": int(full.missing_from_feed.sum())},   # murders missing, 2015-2024
     {"key": "residence_pct", "value": residence},
 ])
 summary.to_csv("reports/reporting_gap_summary.csv", index=False)
