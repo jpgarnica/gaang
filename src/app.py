@@ -389,8 +389,7 @@ if page == "Model":
     pct = lambda name, col="test": f"{100 * scores.loc[name, col]:.1f}%"   # 0.5178... -> "51.8%"
     header("Washington Post · 2007–2017", "Can a computer predict which killings go unsolved?",
            "We gave three computer models the same past cases and asked each to learn which ones went unsolved. "
-           "Then we tested them on cases they had never seen. None did better than simply guessing that every "
-           "case was solved, and that is the finding.")
+           "Then we tested them on cases they had never seen.")
     figures([(f'{int(facts["cases"]):,}', "Dallas cases", "Washington Post, 2007–2017", False),
              (f'{int(facts["train_rows"]):,}', "Studied", "75% of cases, with their outcomes", False),
              (f'{int(facts["test_rows"]):,}', "Tested", "25% held back, never seen while learning", False),
