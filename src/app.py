@@ -383,6 +383,7 @@ if page == "What-If":
 # 04 MODEL
 # =====================================================================================
 if page == "Model":
+    wellford = "https://www.ojp.gov/pdffiles1/jr000243b.pdf"   # Wellford and Cronin, "Clearing Up Homicide Clearance Rates," NIJ Journal, April 2000
     facts = load_csv("model_summary.csv").set_index("key").value    # counts and weights from predict.py
     scores = load_csv("model_scores.csv").set_index("model")          # train and test accuracy per model
     base = 100 * facts["baseline"]                                     # 53.8: the score to beat
@@ -479,10 +480,13 @@ if page == "Model":
     finding("2", "Location barely moved the guesses", f'Logistic regression found cases farther north '
             f'({facts["coef_lat"]:+.3f}) and east ({facts["coef_lon"]:+.3f}) slightly less likely to go unsolved. '
             f'Weights this small barely move a guess away from a coin flip.')
-    finding("3", "The facts that matter weren't in the data", "Nationally, the strongest clues are the weapon and "
-            "how the victim knew the killer. The Post's Dallas file has neither, and lists victim age, sex and "
-            "race as \"Unknown\" on every case. A model can't find what it isn't given. That is why "
-            "recommendation 02 on the What-If page is to record them.")
+    finding("3", "Key case details weren't in the data", "A study of 798 homicides in four large US cities found "
+            "that details such as the weapon used, whether witnesses came forward and whether drugs were involved "
+            "were linked to whether a case was solved (Wellford and Cronin, "
+            f'<a href="{wellford}" target="_blank"><i>National Institute of Justice Journal</i>, 2000</a>). '
+            "The Post's Dallas file has none of these, and lists victim age, sex and race as \"Unknown\" on every "
+            "case. A model can't find what it isn't given. That is why recommendation 02 on the What-If page is to "
+            "record details like these.")
     with st.expander("Week 13 model notes: the rule, the scores and the three sentences"):
         st.markdown(without_title(load_text("model_notes.md")))
 
