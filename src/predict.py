@@ -88,3 +88,18 @@ print("tree feature importances (sum to 1):")
 print(imp.round(3).head(10))                                       # top 10 (we only have 4)
 imp.to_csv("reports/feature_importances.csv")                      # week 14's Model tab reads this
 print("wrote reports/feature_importances.csv")
+
+# --- Step 6: save the scores and counts the dashboard's Model page shows (the app computes nothing) ---
+scores = pd.DataFrame(results)                                     # model, train, test
+scores.to_csv("reports/model_scores.csv", index=False)             # one row per model
+summary = pd.DataFrame([                                           # key, value: the numbers the page explains
+    {"key": "cases", "value": len(cases)},                         # 1,567
+    {"key": "train_rows", "value": len(X_tr)},                     # 1,175 studied
+    {"key": "test_rows", "value": len(X_te)},                      # 392 guessed
+    {"key": "unsolved", "value": int(y.sum())},                    # 754 with no arrest
+    {"key": "closed_without_arrest", "value": int((cases.disposition == "Closed without arrest").sum())},   # 78
+    {"key": "test_solved_pct", "value": round(100 * (1 - y_te.mean()), 1)},   # 53.8: "solved" is more common
+    {"key": "baseline", "value": baseline},                        # the score to beat
+] + [{"key": f"coef_{name}", "value": round(value, 3)} for name, value in coefs.items()])   # logistic weights
+summary.to_csv("reports/model_summary.csv", index=False)
+print("wrote reports/model_scores.csv and reports/model_summary.csv")

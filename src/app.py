@@ -383,12 +383,78 @@ if page == "What-If":
 # 04 MODEL
 # =====================================================================================
 if page == "Model":
+    facts = load_csv("model_summary.csv").set_index("key").value    # counts and weights from predict.py
+    scores = load_csv("model_scores.csv").set_index("model")          # train and test accuracy per model
+    base = 100 * facts["baseline"]                                     # 53.8: the score to beat
+    pct = lambda name, col="test": f"{100 * scores.loc[name, col]:.1f}%"   # 0.5178... -> "51.8%"
     header("Washington Post · 2007–2017", "Can a computer predict which killings go unsolved?",
-           "We built three models that learn from past cases. Each studied three-quarters of the cases, then "
-           "guessed the outcome of the rest. None did better than simply guessing that every case was solved, "
-           "and that is the finding.")
-    section("01", "What the decision tree paid attention to", "The tree had four facts about each case. This is how "
-            "much it relied on each one. Longitude is east–west position; latitude is north–south.")
+           "We gave three computer models the same past cases and asked each to learn which ones went unsolved. "
+           "Then we tested them on cases they had never seen. None did better than simply guessing that every "
+           "case was solved, and that is the finding.")
+    figures([(f'{int(facts["cases"]):,}', "Dallas cases", "Washington Post, 2007–2017", False),
+             (f'{int(facts["train_rows"]):,}', "Studied", "75% of cases, with their outcomes", False),
+             (f'{int(facts["test_rows"]):,}', "Tested", "25% held back, never seen while learning", False),
+             ("4", "Facts per case", "year, month and location (two numbers)", False)])
+
+    # ---- 01 How the test works ----
+    section("01", "How the test works", "Like studying from practice exams, then taking a real exam with new "
+            "questions. Only the real exam shows whether a model learned something.")
+    finding("1", "Decide what counts as unsolved", f'A case is unsolved if no one was arrested: '
+            f'{int(facts["unsolved"]):,} of the {int(facts["cases"]):,} cases. That includes '
+            f'{int(facts["closed_without_arrest"])} cases police closed without an arrest, which the FBI might '
+            f'count as cleared.')
+    finding("2", "Study", f'The cases are shuffled and split. Each model studies {int(facts["train_rows"]):,} '
+            f'cases, with their outcomes, and looks for patterns that separate solved from unsolved.')
+    finding("3", "Guess and grade", f'Each model then guesses the outcome of the other {int(facts["test_rows"])} '
+            f'cases. Its score is the share it gets right.')
+    finding("4", "Compare with a simple guess", f'{facts["test_solved_pct"]:.1f}% of the tested cases were solved, '
+            f'so always guessing "solved" is right {base:.1f}% of the time. A model has to beat that to be worth '
+            f'anything.')
+
+    # ---- 02 The three models ----
+    section("02", "The three models", "Three common ways a computer learns from examples, from simplest to most "
+            "flexible. Each had the same four facts about every case.")
+    finding("A", "Logistic regression", "Gives each fact a weight, adds them up, and turns the total into the "
+            "chance a case goes unsolved. The simplest of the three, and the easiest to explain.")
+    finding("B", "Decision tree", "A flowchart of yes-or-no questions, such as \"Is the case east of this line?\" "
+            "Limited to four questions deep, so it can't build a question for nearly every case.")
+    finding("C", "Neural network", "Layers of small connected units (32, then 16) that find their own patterns. "
+            "The most flexible of the three, which also makes it the best at memorizing.")
+
+    # ---- 03 How well they did ----
+    section("03", "How well they did", "Bars are each model's score on the cases it had never seen. The dashed "
+            "line is the simple guess. Hollow circles are scores on the cases each model studied.")
+    names = {"logistic": "Logistic regression", "mlp": "Neural network", "tree": "Decision tree"}
+    chart_data = scores.reset_index()
+    chart_data["method"] = chart_data.model.map(names)
+    order = list(chart_data.sort_values("test", ascending=False).method)
+    y = alt.Y("method:N", title=None, sort=order, axis=alt.Axis(labelLimit=200))
+    x_scale = alt.Scale(domain=[0, 0.8])
+    bars = alt.Chart(chart_data).mark_bar(color="#CFC6B8", height=22).encode(
+        x=alt.X("test:Q", title="SHARE GUESSED RIGHT", scale=x_scale, axis=alt.Axis(format=".0%")), y=y,
+        tooltip=["method:N", alt.Tooltip("test:Q", title="new cases", format=".1%"),
+                 alt.Tooltip("train:Q", title="cases it studied", format=".1%")])
+    labels = alt.Chart(chart_data).mark_text(align="left", dx=8, fontSize=11, color=ink).encode(   # inside each bar
+        x=alt.datum(0), y=y, text=alt.Text("test:Q", format=".1%"))
+    studied = alt.Chart(chart_data).mark_point(shape="circle", size=90, filled=False, color=ink,
+                                               strokeWidth=1.6).encode(x=alt.X("train:Q", scale=x_scale), y=y)
+    line = pd.DataFrame([{"x": facts["baseline"], "label": f"Simple guess {base:.1f}%"}])
+    guess_line = alt.Chart(line).mark_rule(color=red, strokeDash=[4, 3], strokeWidth=1.6).encode(x="x:Q")
+    rule_label = alt.Chart(line).mark_text(color=red, align="right", dx=-5, y=-8, fontSize=11).encode(
+        x="x:Q", text="label:N")
+    st.altair_chart(styled(bars + labels + studied + guess_line + rule_label, 190), width="stretch")
+    finding("1", "No model beat the simple guess", f'Logistic regression {pct("logistic")}, neural network '
+            f'{pct("mlp")}, decision tree {pct("tree")}, against {base:.1f}% for always guessing "solved." With only '
+            f'time and place to go on, each did worse than no model at all.')
+    finding("2", "Good on practice, poor on the exam", f'The neural network got {pct("mlp", "train")} of the cases '
+            f'it studied right but only {pct("mlp")} of new ones, and the tree fell from {pct("tree", "train")} to '
+            f'{pct("tree")}. They memorized quirks of their practice cases instead of learning a real pattern. '
+            f'Logistic regression scored about the same on both ({pct("logistic", "train")} and '
+            f'{pct("logistic")}): it didn\'t memorize, there was just little to learn.')
+
+    # ---- 04 What the decision tree relied on ----
+    section("04", "What the decision tree relied on", "How much of the tree's sorting each fact did. The four add "
+            "up to 100%. Longitude is east–west position; latitude is north–south.")
     imp = load_csv("feature_importances.csv")
     imp["feature"] = imp.feature.map({"lon": "Longitude", "lat": "Latitude", "year": "Year",
                                       "month": "Month"}).fillna(imp.feature)   # readable names for the chart
@@ -398,8 +464,28 @@ if page == "Model":
         tooltip=["feature:N", alt.Tooltip("importance:Q", format=".0%")])
     values = bars.mark_text(align="left", dx=6, fontSize=11, color=ink).encode(text=alt.Text("importance:Q", format=".0%"))
     st.altair_chart(styled(bars + values, 200), width="stretch")
-    section("02", "How well they did")
-    st.markdown(without_title(load_text("model_notes.md")))
+    location = imp[imp.feature.isin(["Longitude", "Latitude"])].importance.sum()
+    note(f"<b>What the tree used is not what matters.</b> Location did about {100 * location:.0f}% of the tree's "
+         f"sorting, but the tree had the lowest score on new cases ({pct('tree')}). The location patterns it found "
+         f"in its practice cases didn't hold up. The Map page agrees: every area of Dallas leaves a similar share "
+         f"of cases open.")
+
+    # ---- 05 What we can and can't conclude ----
+    section("05", "What we can and can't conclude")
+    finding("1", "Newer cases were a little more likely to be unsolved",
+            f'Logistic regression gave later years a small push toward "unsolved" (weight '
+            f'{facts["coef_year"]:+.3f}). The likely reason is time: recent cases had less time to reach an arrest '
+            f'before the Post collected its data, and 2017 has only 45 cases. It doesn\'t suggest detectives '
+            f'changed how they work.')
+    finding("2", "Location barely moved the guesses", f'Logistic regression found cases farther north '
+            f'({facts["coef_lat"]:+.3f}) and east ({facts["coef_lon"]:+.3f}) slightly less likely to go unsolved. '
+            f'Weights this small barely move a guess away from a coin flip.')
+    finding("3", "The facts that matter weren't in the data", "Nationally, the strongest clues are the weapon and "
+            "how the victim knew the killer. The Post's Dallas file has neither, and lists victim age, sex and "
+            "race as \"Unknown\" on every case. A model can't find what it isn't given. That is why "
+            "recommendation 02 on the What-If page is to record them.")
+    with st.expander("Week 13 model notes: the rule, the scores and the three sentences"):
+        st.markdown(without_title(load_text("model_notes.md")))
 
 # =====================================================================================
 # 05 SOURCES: sources, gaps and cleaning, how to use it, further research, reproduce

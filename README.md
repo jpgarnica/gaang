@@ -38,7 +38,7 @@ python -m src.charts          # reports/clearance_trend.png
 python -m src.casemap         # reports/dallas_map.html
 python -m src.fetch_city      # City of Dallas feed -> data/case.db
 python -m src.factor          # DFW unemployment regression (summaries print to the terminal)
-python -m src.predict         # reports/feature_importances.csv
+python -m src.predict         # reports/feature_importances.csv, model_scores.csv, model_summary.csv
 python -m src.highlights      # murders_by_year, clearance_extremes, headline_numbers
 python -m src.whatif_data     # DART, home prices, poverty -> whatif_factors, whatif_fits
 python -m src.compare         # FBI vs city feed vs Post, by year -> reports/series_compare.csv
@@ -79,7 +79,7 @@ The dashboard reads only committed files in `reports/`, so it also runs on a fre
 | The Reporting-Gap Audit | `reports/reporting_gap.md`, `reports/reporting_gap.csv` |
 | Disparity and Geography | `reports/dallas_map.html`, `reports/clearance_trend.png`, `reports/map_areas.csv` |
 | The Factor Analysis | `reports/factor_writeup.md` |
-| The Model | `reports/model_notes.md`, `reports/feature_importances.csv` |
+| The Model | `reports/model_notes.md`, `reports/feature_importances.csv`, `reports/model_scores.csv`, `reports/model_summary.csv` |
 | The App | `src/app.py`, live at the URL above |
 
 ## Deployment
