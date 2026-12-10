@@ -36,3 +36,4 @@ Over the full years 2015–2024, the feed holds **51.5%** of the murders reporte
 | 2007 | Start of a long decline | 80.7% in 2006 → 58.0% in 2007 | Unexplained. The start of a slide that lasted until 2011; we didn't test why. |
 | 1974 | Drops for one year, then recovers | 90.4% → 68.9% → 89.0% (1973–75) | Unexplained. Too early for any of our other sources to check. |
 | 2025 | Partial year | 139 murders reported so far | Expected. Still being reported, so we leave it out of rankings and trend lines. |
+| 2024 | FBI and Dallas police disagree | 46.1% in FBI records; Dallas police say 79% | Unexplained. The department found errors in its 2020 reporting ([CBS Texas](https://www.cbsnews.com/texas/news/crime-without-punishment-dallas-forth-worth-homicide-clearance-rate/)); 2024 may have the same problem. Its 79% is from [FOX 4](https://www.fox4news.com/news/dallas-police-2024-homicide-cases). |

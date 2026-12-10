@@ -68,6 +68,9 @@ register = [   # year, what is suspicious, the evidence (computed), status
      "Unexplained. Too early for any of our other sources to check."),
     (2025, "Partial year", f"{int(s.reported[2025])} murders reported so far",
      "Expected. Still being reported, so we leave it out of rankings and trend lines."),
+    (2024, "FBI and Dallas police disagree", f"{pct[2024]}% in FBI records; Dallas police say 79%",
+     f"Unexplained. The department found errors in its 2020 reporting ([CBS Texas](https://www.cbsnews.com/texas/news/crime-without-punishment-dallas-forth-worth-homicide-clearance-rate/)); "
+     f"2024 may have the same problem. Its 79% is from [FOX 4](https://www.fox4news.com/news/dallas-police-2024-homicide-cases)."),
 ]
 
 # --- Step 5: write the audit as markdown ---

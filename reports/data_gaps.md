@@ -5,6 +5,7 @@
 | The city's public data holds only 38–71% of the murders Dallas reports to the FBI each year | Public counts are too low. One likely reason: the city says it filters out offenses where a victim or suspect is under 17 ([Dallas OpenData](https://www.dallasopendata.com/Public-Safety/Police-Incidents/qv6i-rri7)). See The reporting gap on the Series page. |
 | City case status is a snapshot from the day we downloaded it | City clearance rates for recent years will rise as more cases are solved. 15 rows say only "Closed/Cleared" without saying how; we count them as not cleared. |
 | The Post's Dallas file has no victim age, sex or race, no weapon and no victim–killer relationship | The models had only time and place to learn from. |
+| FBI records show 46.1% cleared in 2024; [Dallas police say 79%](https://www.fox4news.com/news/dallas-police-2024-homicide-cases) | Recent FBI clearance rates may be too low. Dallas police [found errors in their 2020 reporting](https://www.cbsnews.com/texas/news/crime-without-punishment-dallas-forth-worth-homicide-clearance-rate/). Any recent trend based on these rates needs caution. |
 | FBI clearance jumps to 80% in 2017 and falls to 40% in 2018 | The public data can't explain it, so we flag those years rather than trust them. |
 | Incomplete years: the FBI's 2025 and the Post's 2017 | Marked on the charts and left out of rankings and trend lines. |
 | No public count of Dallas homicide detectives by year | We can't test whether detectives with fewer cases solve more of them. |

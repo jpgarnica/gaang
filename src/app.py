@@ -120,12 +120,12 @@ if page == "Series":
     header("Case study · Dallas homicide clearance", "How often a killing in Dallas ends with a case cleared",
            "Sixty years of FBI records, set against the city's own data and a decade of Washington Post case "
            "files: what was solved, what wasn't, and how much of the record is missing.")
-    html(f'<div class="pull">Dallas cleared <b>{headline["latest_clearance_pct"]:.1f}%</b> of its murders in '
-         f'{year}, down from {best.clearance_pct}% in {int(best.year)}. The city\'s own public data holds only '
+    html(f'<div class="pull">FBI records show Dallas cleared <b>{headline["latest_clearance_pct"]:.1f}%</b> of its '
+         f'murders in {year}, down from {best.clearance_pct}% in {int(best.year)}. Dallas police put their 2024 rate at 79%. The city\'s own public data holds only '
          f'<b>{gap_summary["full_years_pct"]:.1f}%</b> of the murders it reported to the FBI.</div>')
-    figures([(f'{headline["latest_clearance_pct"]:.1f}%', f"Cleared, {year}", "FBI definition", False),
-             (f'{int(headline["not_cleared_total"]):,}', f'Never cleared, {int(headline["first_year"])}–{year}',
-              "Murders with no clearance on record", True),
+    figures([(f'{headline["latest_clearance_pct"]:.1f}%', f"Cleared, {year}", "FBI records; Dallas police say 79%", False),
+             (f'{int(headline["not_cleared_total"]):,}', f'Not cleared, {int(headline["first_year"])}–{year}',
+              "Murders minus clearances in FBI records", True),
              (f'{gap_summary["full_years_pct"]:.1f}%', "In the city's feed", "of FBI-reported murders, 2015–2024",
               True),
              (f'{int(headline["peak_year"])}', "Peak year", f'{int(headline["peak_reported"])} murders reported',
@@ -211,12 +211,16 @@ if page == "Series":
             html(f'<div class="kicker" style="margin:1rem 0 0 0;color:{source_colors[src]}">{src} · '
                  f'{source_notes[src]}</div>')
             st.altair_chart(styled(small, 200), width="stretch")
+    note("<b>Two very different rates.</b> FBI records show 83 clearances for 180 murders in 2024 (46.1%). Dallas "
+         "police say they solved 145 cases against 183 homicides, "
+         '<a href="https://www.fox4news.com/news/dallas-police-2024-homicide-cases" target="_blank">or 79%</a>. In 2022 the department '
+         '<a href="https://www.cbsnews.com/texas/news/crime-without-punishment-dallas-forth-worth-homicide-clearance-rate/" target="_blank">found errors in what it had reported</a> '
+         "for 2020 and said it was correcting them. The recent drop in the FBI line may be partly a reporting problem.")
     note("<b>How to read it.</b> Hollow markers are incomplete years: the city feed starts in June 2014, the Post "
          "has only 45 cases for 2017, and the FBI's 2025 count is still coming in. In bar view, narrow the years to "
          "2007–2025 to compare sources side by side. The city shows each case as it stands today, so recent years "
          "will rise as more cases are solved. The FBI credits a solved case to the year it was solved, even if the "
-         "killing was years earlier, so its past years don't change later. That is one reason its rate can run "
-         "higher, and why a burst of old cases closed in one year can make that year spike.")
+         "killing was years earlier. That is one reason its rate can run higher than the city data's, and why a burst of old cases closed in one year can make that year spike.")
     note("<b>Suspicious years: 2017–2018.</b> In the FBI numbers, Dallas's clearance rate jumps from 49.7% to 79.6% "
          "in 2017, then falls to 39.9% in 2018, the biggest swings in 60 years (the dashed line). The city's own data "
          "shows 50.0%, 55.5% and 50.0% for 2016–2018. Read those two FBI years with caution.")
